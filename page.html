@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="$description">
-  <meta name="theme-color" content="#172623">
+  <meta name="theme-color" content="#f6f7fb">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="$page_title">
   <meta property="og:description" content="$description">
@@ -19,19 +19,19 @@
 </head>
 <body>
   <a class="skip" href="#main">$skip</a>
-  <header class="masthead">
-      <div class="shell header-layout">
-        <a class="wordmark" href="#main" aria-label="abbasdev.cv" dir="ltr"><span class="mark" aria-hidden="true">A</span><span>abbasdev<span class="suffix">.cv</span></span></a>
-        <nav class="navigation" aria-label="$nav_label">$navigation</nav>
-        <div class="languages" aria-label="$language_label" dir="ltr">$languages</div>
-      </div>
+  <header class="masthead shell">
+    <a class="wordmark" href="#main" aria-label="abbasdev.cv" dir="ltr" translate="no">abbasdev<span>.cv</span></a>
+    <nav class="navigation" aria-label="$nav_label">$navigation</nav>
+    <div class="languages" aria-label="$language_label" dir="ltr">$languages</div>
   </header>
-  <main id="main">
-    <div class="opening">
-      <section class="hero shell" aria-labelledby="name">
+  <main id="main" tabindex="-1">
+    <section class="hero shell" aria-labelledby="name">
+      <div class="nameplate">
+        <h1 id="name">$name</h1>
+        <p class="role">$role</p>
+      </div>
+      <div class="hero-panel">
         <div class="hero-copy">
-          <p class="role">$role</p>
-          <h1 id="name">$display_name</h1>
           <p class="hero-lead">$lead</p>
           <p class="hero-intro">$intro</p>
           <div class="actions">
@@ -39,23 +39,26 @@
             <button class="button button-outline" id="print" type="button" hidden>$print</button>
           </div>
         </div>
-        <div class="portrait-placement">
-          <figure class="portrait">
-            <img src="./assets/abbas-beik-maddah-studio.webp" width="920" height="1150" alt="$portrait" fetchpriority="high">
-          </figure>
-        </div>
-      </section>
-    </div>
-      <section id="experience" class="shell section" aria-labelledby="experience-title">
-        <div class="section-header">
-          <h2 class="section-title" id="experience-title">$experience_title</h2>
-        </div>
+        <figure class="portrait">
+          <img src="./assets/abbas-beik-maddah-studio.webp" width="920" height="1150" alt="$portrait" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+    <section id="projects" class="shell section" aria-labelledby="projects-title">
+      <div class="section-header section-header-split">
+        <h2 class="section-title" id="projects-title">$projects_title</h2>
+        <p>$projects_intro</p>
+      </div>
+      <nav class="project-index" aria-label="$projects_nav">$project_links</nav>
+      <div class="project-list">$projects</div>
+    </section>
+    <section id="experience" class="section experience-wrap" aria-labelledby="experience-title">
+      <div class="shell">
+        <h2 class="section-title" id="experience-title">$experience_title</h2>
         <div class="experience-grid">
           <article class="experience">
-            <div class="experience-title">
-              <h3>$experience_role</h3>
-              <p class="organization">$organization</p>
-            </div>
+            <h3>$experience_role</h3>
+            <p class="organization">$organization</p>
             <p>$experience_description</p>
             <ul class="highlights">$highlights</ul>
           </article>
@@ -64,43 +67,38 @@
             <dl>$skills</dl>
           </aside>
         </div>
-      </section>
-      <section id="projects" class="shell section" aria-labelledby="projects-title">
-        <div class="section-header section-header-split">
-          <h2 class="section-title" id="projects-title">$projects_title</h2>
-          <p>$projects_intro</p>
-        </div>
-        <div class="project-list">$projects</div>
-      </section>
-      <div id="research" class="shell section research-wrap">
-        <section class="research" aria-labelledby="research-title">
-          <div class="research-copy">
-            <p class="section-label">$research_label</p>
-            <h2 id="research-title">$research_title</h2>
-            <p class="research-description">$research_description</p>
-            <p class="degree">$degree <span>$university</span></p>
-          </div>
-          <div class="research-figure" aria-hidden="true">
-            <img src="./assets/copper-study.webp" width="1140" height="760" alt="" loading="lazy" decoding="async">
-          </div>
-          <dl class="research-data">$stats</dl>
-        </section>
       </div>
-      <section id="contact" class="shell section contact" aria-labelledby="contact-title">
+    </section>
+    <div id="research" class="shell section">
+      <section class="research" aria-labelledby="research-title">
+        <div class="research-copy">
+          <h2 class="section-title" id="research-title">$research_title</h2>
+          <p class="research-description">$research_description</p>
+          <p class="degree">$degree <span>$university</span></p>
+          <dl class="research-data">$stats</dl>
+        </div>
+        <figure class="research-figure">
+          <img src="./assets/copper-study.webp" width="1140" height="760" alt="" loading="lazy" decoding="async">
+        </figure>
+      </section>
+    </div>
+    <section id="contact" class="section contact-wrap" aria-labelledby="contact-title">
+      <div class="shell contact">
         <div>
-          <h2 id="contact-title">$contact_title</h2>
+          <h2 class="section-title" id="contact-title">$contact_title</h2>
           <p>$contact_description</p>
         </div>
         <div class="contact-actions">
           <a class="button button-primary" href="mailto:abbasBeikmaddah@gmail.com">$contact_email</a>
           <a class="button button-outline" rel="me" href="https://github.com/SkyWeb20">$contact_github</a>
-          <a class="contact-address" href="mailto:abbasBeikmaddah@gmail.com" dir="ltr">abbasBeikmaddah@gmail.com</a>
+          <a class="contact-address" href="mailto:abbasBeikmaddah@gmail.com"><bdi dir="ltr" translate="no">abbasBeikmaddah@gmail.com</bdi></a>
         </div>
-      </section>
+      </div>
+    </section>
   </main>
   <footer class="footer shell">
     <span>$name</span>
-    <a href="#main" dir="ltr">abbasdev.cv</a>
+    <a href="#main" dir="ltr" translate="no">abbasdev.cv</a>
   </footer>
 </body>
 </html>

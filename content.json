@@ -6,12 +6,12 @@
     "skip": "رفتن به محتوای اصلی",
     "nav_label": "بخش‌های رزومه",
     "nav": [
+      "نمونه‌کارها",
       "تجربه",
-      "پروژه‌ها",
       "پژوهش",
       "ارتباط"
     ],
-    "intro": "در صنعت مس روی فرم‌ها و گزارش‌هایی کار می‌کنم که دادهٔ تولید از آن‌ها عبور می‌کند. در پروژه‌های وب هم از خودم می‌پرسم چطور می‌شود کاری را که کاربر هر روز انجام می‌دهد، روان‌تر کرد.",
+    "intro": "در صنعت مس، روی فرم‌هایی کار می‌کنم که دادهٔ تولید از آن‌ها عبور می‌کند. در وب هم اول به کاری فکر می‌کنم که کاربر می‌خواهد انجام دهد، بعد به کدی که راه را برایش کوتاه‌تر می‌کند.",
     "hire": "گفت‌وگو دربارهٔ همکاری",
     "print": "چاپ رزومه",
     "portrait": "پرترهٔ عباس بیک مداح",
@@ -41,51 +41,47 @@
         ]
       ]
     },
-    "projects_title": "مسئله‌هایی که برایشان کد نوشتم",
+    "projects_title": "نمونه‌کارهای منتخب",
     "projects": [
       {
-        "type": "سامانهٔ سازمانی",
         "title": "منابع انسانی مجتمع مس شهربابک",
-        "description": "در این پروژه روی لحظهٔ ورود کاربر تمرکز کردم. رابط Vue، ثبت‌نام و ورود را در یک مسیر مشخص قرار می‌داد و داده‌های فرم را به Baserow متصل می‌کرد.",
+        "description": "نقطهٔ شروع این پروژه یک فرم بود. رابط ورود و ثبت‌نام را با Vue و Vuetify توسعه دادم و فرم‌ها را به داده‌های Baserow وصل کردم.",
         "stack": "Vue.js · Vuetify · Baserow",
-        "visual": "hr",
         "diagram": [
           "ورود و ثبت‌نام",
-          "فرم کاربر",
+          "نام کاربری",
+          "رمز عبور",
           "داده‌های Baserow"
-        ]
+        ],
+        "short": "منابع انسانی",
+        "slug": "hr"
       },
       {
-        "type": "وب‌سایت و اتوماسیون",
         "title": "وب‌سایت قیمت هدهدکندی",
-        "description": "قیمت‌ها از مسیر تلگرام به‌روزرسانی می‌شدند و سایت آن‌ها را از یک API اختصاصی می‌خواند. رابط Vue برای نمایش قیمت‌ها بود و n8n مسیر به‌روزرسانی را هماهنگ می‌کرد.",
+        "description": "قیمت از تلگرام به‌روزرسانی می‌شد، n8n گردش‌کار را پیش می‌برد و رابط Vue مقدار تازه را از API اختصاصی می‌خواند.",
         "stack": "Vue.js · PHP · MySQL · n8n",
-        "visual": "price",
         "diagram": [
           "تلگرام",
           "n8n",
           "API",
           "وب‌سایت"
-        ]
+        ],
+        "short": "قیمت محصولات",
+        "slug": "pricing"
       },
       {
-        "type": "نمونه‌کار عمومی",
         "title": "آزمون آنلاین",
-        "description": "یک تمرین عمومی با Vue برای ساخت رابط آزمون چندگزینه‌ای. نسخهٔ آنلاین را می‌شود باز کرد و جریان پاسخ‌گویی را از نزدیک دید.",
+        "description": "در این نمونه‌کار، رابط ورود و مسیر پاسخ‌گویی به سؤال‌های چندگزینه‌ای را با Vue ساختم.",
         "stack": "Vue.js",
         "link": "https://quiz-app-kappa-dun.vercel.app/",
         "link_text": "باز کردن آزمون",
-        "visual": "quiz",
-        "diagram": [
-          "پرسش چندگزینه‌ای",
-          "گزینهٔ الف",
-          "گزینهٔ ب",
-          "گزینهٔ ج"
-        ]
+        "short": "آزمون آنلاین",
+        "caption": "نمای ورود آزمون بیمه",
+        "shot_alt": "نمای فرم ورود فارسی آزمون بیمه با فیلد ایمیل و رمز عبور",
+        "slug": "quiz"
       }
     ],
     "research": {
-      "label": "تحصیلات و پژوهش",
       "title": "می‌شود عیار کنسانترهٔ مس را از داده‌های فرآیند پیش‌بینی کرد؟",
       "degree": "کارشناسی ارشد مهندسی کامپیوتر، گرایش هوش مصنوعی و رباتیک",
       "university": "دانشگاه آزاد اسلامی، واحد رفسنجان",
@@ -112,7 +108,8 @@
       "github": "پروفایل گیت‌هاب"
     },
     "lead": "برای ساده‌تر شدن کار با داده‌ها کد می‌نویسم.",
-    "projects_intro": "از ثبت‌نام یک کاربر تا به‌روزرسانی قیمت‌ها، هرکدام از این پروژه‌ها مسئلهٔ متفاوتی داشتند."
+    "projects_intro": "ثبت‌نام یک کاربر، به‌روزرسانی قیمت یک محصول و طراحی یک آزمون آنلاین. هر پروژه از یک نیاز مشخص شروع شد.",
+    "projects_nav": "رفتن به نمونه‌کار"
   },
   "en": {
     "name": "Abbas Beik Maddah",
@@ -121,12 +118,12 @@
     "skip": "Skip to main content",
     "nav_label": "Résumé sections",
     "nav": [
+      "Work",
       "Experience",
-      "Projects",
       "Research",
       "Contact"
     ],
-    "intro": "In the copper industry, I work on the forms and reports that production data moves through. When I build for the web, I look for ways to make an everyday task easier to complete.",
+    "intro": "In the copper industry, I work on the forms that production data moves through. On the web, I start with what someone needs to do, then write the code that makes it easier.",
     "hire": "Discuss a project",
     "print": "Print résumé",
     "portrait": "Portrait of Abbas Beik Maddah",
@@ -156,51 +153,47 @@
         ]
       ]
     },
-    "projects_title": "Problems I’ve written code for",
+    "projects_title": "Selected work",
     "projects": [
       {
-        "type": "Enterprise application",
         "title": "Shahr-e Babak Copper HR",
-        "description": "I worked on the point where a user first enters the system. The Vue interface brought registration and sign-in into one clear flow, with form data connected to Baserow.",
+        "description": "The starting point was a sign-in form. I built the sign-in and registration interface with Vue and Vuetify and connected the forms to Baserow.",
         "stack": "Vue.js · Vuetify · Baserow",
-        "visual": "hr",
         "diagram": [
           "Sign in and register",
-          "User form",
+          "Username",
+          "Password",
           "Baserow data"
-        ]
+        ],
+        "short": "Human resources",
+        "slug": "hr"
       },
       {
-        "type": "Website & automation",
         "title": "Hodhod Candy pricing",
-        "description": "Prices were updated through Telegram and read by the site from a dedicated API. Vue handled the price display, while n8n coordinated the update workflow.",
+        "description": "A price update started in Telegram. n8n coordinated the workflow, and the Vue interface displayed the new value from a dedicated API.",
         "stack": "Vue.js · PHP · MySQL · n8n",
-        "visual": "price",
         "diagram": [
           "Telegram",
           "n8n",
           "API",
           "Website"
-        ]
+        ],
+        "short": "Product pricing",
+        "slug": "pricing"
       },
       {
-        "type": "Public demo",
         "title": "Online quiz",
-        "description": "A public Vue project built around the experience of answering multiple-choice questions. The live demo lets you try the flow yourself.",
+        "description": "I built the sign-in interface and the flow for answering multiple-choice questions in Vue.",
         "stack": "Vue.js",
         "link": "https://quiz-app-kappa-dun.vercel.app/",
         "link_text": "Open the quiz",
-        "visual": "quiz",
-        "diagram": [
-          "Multiple-choice question",
-          "Option A",
-          "Option B",
-          "Option C"
-        ]
+        "short": "Online quiz",
+        "caption": "Insurance quiz sign-in",
+        "shot_alt": "Persian insurance quiz sign-in screen with email and password fields",
+        "slug": "quiz"
       }
     ],
     "research": {
-      "label": "Education & research",
       "title": "Can process data predict copper concentrate grade?",
       "degree": "M.Sc. in Computer Engineering, AI and Robotics",
       "university": "Islamic Azad University, Rafsanjan Branch",
@@ -227,6 +220,7 @@
       "github": "GitHub profile"
     },
     "lead": "I write software that makes data easier to work with.",
-    "projects_intro": "One project helps people register, another keeps prices current, and the third lets visitors try a quiz."
+    "projects_intro": "Registering an account, updating a product price, and taking a quiz. Each project began with a practical task.",
+    "projects_nav": "Jump to a project"
   }
 }
