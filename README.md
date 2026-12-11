@@ -2,6 +2,4 @@
 
 رزومهٔ دوزبانهٔ عباس بیک مداح در [GitHub Pages](https://skyweb20.github.io/abbasdev-cv/).
 
-The Persian and English pages use the same template, with language-specific text in `content.json`. To edit the copy, update that file and run `python render.py` from the repository root. The static pages and their assets live in `docs/`. GitHub Pages serves that folder from `main`.
-
-The portrait was edited in ImageGen using the owner's public photographs. The copper image is illustrative. The quiz preview is from the owner's original portfolio. The Vazirmatn and Sora font licenses are in `docs/assets/`.
+The portfolio is published from `main:/docs`. Edit `docs/index.html` to update the Gemini layout or its content. The portrait is embedded in the HTML. The FA and EN buttons switch languages on the same page. The earlier `en.html` address opens the English view.
