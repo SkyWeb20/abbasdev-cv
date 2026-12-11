@@ -1,0 +1,232 @@
+{
+  "fa": {
+    "name": "عباس بیک مداح",
+    "role": "توسعه‌دهندهٔ Oracle APEX و وب",
+    "description": "عباس بیک مداح، توسعه‌دهندهٔ Oracle APEX و وب. تجربهٔ سامانه‌های تولید در صنعت مس، پروژه‌های Vue و پژوهش پیش‌بینی عیار کنسانترهٔ مس.",
+    "skip": "رفتن به محتوای اصلی",
+    "nav_label": "بخش‌های رزومه",
+    "nav": [
+      "تجربه",
+      "پروژه‌ها",
+      "پژوهش",
+      "ارتباط"
+    ],
+    "intro": "در صنعت مس روی فرم‌ها و گزارش‌هایی کار می‌کنم که دادهٔ تولید از آن‌ها عبور می‌کند. در پروژه‌های وب هم از خودم می‌پرسم چطور می‌شود کاری را که کاربر هر روز انجام می‌دهد، روان‌تر کرد.",
+    "hire": "گفت‌وگو دربارهٔ همکاری",
+    "print": "چاپ رزومه",
+    "portrait": "پرترهٔ عباس بیک مداح",
+    "experience": {
+      "title": "نرم‌افزار در دل کار روزمرهٔ صنعت",
+      "role": "کارشناس برنامه‌نویسی Oracle APEX",
+      "organization": "شرکت ملی صنایع مس ایران · حوزهٔ هوشمندسازی شهربابک",
+      "description": "یک گزارش تولید از همان لحظه‌ای شروع می‌شود که کسی عددی را ثبت می‌کند. بخشی از کارم در شرکت ملی صنایع مس ایران این است که فرم ثبت، منطق داده و گزارش نهایی درست به هم متصل شوند.",
+      "highlights": [
+        "فرم‌ها و جدول‌های قابل ویرایش را با Oracle APEX می‌سازم و اعتبارسنجی را در مسیر ثبت قرار می‌دهم.",
+        "برای داده‌های تولید، شیفت و شاخص‌های مهندسی ساختار تعریف می‌کنم و منطق آن‌ها را با SQL و PL/SQL پیاده می‌کنم.",
+        "وقتی ثبت داده درست پیش نمی‌رود، مسیر را از رفتار فرم و افزونه‌ها تا منطق ذخیره‌سازی دنبال می‌کنم."
+      ],
+      "skills_title": "مهارت‌های فنی",
+      "skills": [
+        [
+          "سامانه‌های سازمانی",
+          "Oracle APEX، SQL، PL/SQL، ORDS"
+        ],
+        [
+          "توسعهٔ وب",
+          "Vue.js، JavaScript، Vuetify، PHP، MySQL"
+        ],
+        [
+          "یکپارچه‌سازی",
+          "REST API، n8n، Baserow، Git"
+        ]
+      ]
+    },
+    "projects_title": "مسئله‌هایی که برایشان کد نوشتم",
+    "projects": [
+      {
+        "type": "سامانهٔ سازمانی",
+        "title": "منابع انسانی مجتمع مس شهربابک",
+        "description": "در این پروژه روی لحظهٔ ورود کاربر تمرکز کردم. رابط Vue، ثبت‌نام و ورود را در یک مسیر مشخص قرار می‌داد و داده‌های فرم را به Baserow متصل می‌کرد.",
+        "stack": "Vue.js · Vuetify · Baserow",
+        "visual": "hr",
+        "diagram": [
+          "ورود و ثبت‌نام",
+          "فرم کاربر",
+          "داده‌های Baserow"
+        ]
+      },
+      {
+        "type": "وب‌سایت و اتوماسیون",
+        "title": "وب‌سایت قیمت هدهدکندی",
+        "description": "قیمت‌ها از مسیر تلگرام به‌روزرسانی می‌شدند و سایت آن‌ها را از یک API اختصاصی می‌خواند. رابط Vue برای نمایش قیمت‌ها بود و n8n مسیر به‌روزرسانی را هماهنگ می‌کرد.",
+        "stack": "Vue.js · PHP · MySQL · n8n",
+        "visual": "price",
+        "diagram": [
+          "تلگرام",
+          "n8n",
+          "API",
+          "وب‌سایت"
+        ]
+      },
+      {
+        "type": "نمونه‌کار عمومی",
+        "title": "آزمون آنلاین",
+        "description": "یک تمرین عمومی با Vue برای ساخت رابط آزمون چندگزینه‌ای. نسخهٔ آنلاین را می‌شود باز کرد و جریان پاسخ‌گویی را از نزدیک دید.",
+        "stack": "Vue.js",
+        "link": "https://quiz-app-kappa-dun.vercel.app/",
+        "link_text": "باز کردن آزمون",
+        "visual": "quiz",
+        "diagram": [
+          "پرسش چندگزینه‌ای",
+          "گزینهٔ الف",
+          "گزینهٔ ب",
+          "گزینهٔ ج"
+        ]
+      }
+    ],
+    "research": {
+      "label": "تحصیلات و پژوهش",
+      "title": "می‌شود عیار کنسانترهٔ مس را از داده‌های فرآیند پیش‌بینی کرد؟",
+      "degree": "کارشناسی ارشد مهندسی کامپیوتر، گرایش هوش مصنوعی و رباتیک",
+      "university": "دانشگاه آزاد اسلامی، واحد رفسنجان",
+      "description": "این سؤال را در پایان‌نامه‌ام دنبال کردم. برای مدل‌سازی فلوتاسیون از داده‌های شبیه‌سازی‌شده بر پایهٔ فیزیک استفاده کردم و سه مدل XGBoost، LightGBM و CatBoost را با هم سنجیدم. تنظیم ابرپارامترها را با Optuna و روش TPE انجام دادم.",
+      "stats": [
+        [
+          "۲۵۹٬۲۰۰",
+          "رکورد شبیه‌سازی‌شده"
+        ],
+        [
+          "۲۲",
+          "متغیر پژوهش"
+        ],
+        [
+          "۱۸۰",
+          "روز پوشش داده"
+        ]
+      ]
+    },
+    "contact": {
+      "title": "دربارهٔ پروژه‌تان حرف بزنیم",
+      "description": "اگر برای یک سامانهٔ سازمانی، رابط وب یا پروژهٔ داده‌محور به توسعه‌دهنده نیاز دارید، دربارهٔ کارتان برایم بنویسید.",
+      "email": "ارسال ایمیل",
+      "github": "پروفایل گیت‌هاب"
+    },
+    "lead": "برای ساده‌تر شدن کار با داده‌ها کد می‌نویسم.",
+    "projects_intro": "از ثبت‌نام یک کاربر تا به‌روزرسانی قیمت‌ها، هرکدام از این پروژه‌ها مسئلهٔ متفاوتی داشتند."
+  },
+  "en": {
+    "name": "Abbas Beik Maddah",
+    "role": "Oracle APEX & Web Developer",
+    "description": "Abbas Beik Maddah, Oracle APEX and web developer. Explore enterprise software for copper operations, Vue projects, and research on concentrate grade prediction.",
+    "skip": "Skip to main content",
+    "nav_label": "Résumé sections",
+    "nav": [
+      "Experience",
+      "Projects",
+      "Research",
+      "Contact"
+    ],
+    "intro": "In the copper industry, I work on the forms and reports that production data moves through. When I build for the web, I look for ways to make an everyday task easier to complete.",
+    "hire": "Discuss a project",
+    "print": "Print résumé",
+    "portrait": "Portrait of Abbas Beik Maddah",
+    "experience": {
+      "title": "Software for day-to-day operations",
+      "role": "Oracle APEX Developer",
+      "organization": "National Iranian Copper Industries Company · Shahr-e Babak digitization team",
+      "description": "A production report begins when someone enters a number. Part of my work at National Iranian Copper Industries Company is connecting what that person enters to the data logic and the report that follows.",
+      "highlights": [
+        "I build editable Oracle APEX forms and grids with validation built into the submission flow.",
+        "I model production records, shifts, and engineering KPIs, and implement their logic in SQL and PL/SQL.",
+        "When a submission goes wrong, I trace it through the form, its plugins, and the logic that saves the data."
+      ],
+      "skills_title": "Technical skills",
+      "skills": [
+        [
+          "Enterprise",
+          "Oracle APEX, SQL, PL/SQL, ORDS"
+        ],
+        [
+          "Web development",
+          "Vue.js, JavaScript, Vuetify, PHP, MySQL"
+        ],
+        [
+          "Integration",
+          "REST API, n8n, Baserow, Git"
+        ]
+      ]
+    },
+    "projects_title": "Problems I’ve written code for",
+    "projects": [
+      {
+        "type": "Enterprise application",
+        "title": "Shahr-e Babak Copper HR",
+        "description": "I worked on the point where a user first enters the system. The Vue interface brought registration and sign-in into one clear flow, with form data connected to Baserow.",
+        "stack": "Vue.js · Vuetify · Baserow",
+        "visual": "hr",
+        "diagram": [
+          "Sign in and register",
+          "User form",
+          "Baserow data"
+        ]
+      },
+      {
+        "type": "Website & automation",
+        "title": "Hodhod Candy pricing",
+        "description": "Prices were updated through Telegram and read by the site from a dedicated API. Vue handled the price display, while n8n coordinated the update workflow.",
+        "stack": "Vue.js · PHP · MySQL · n8n",
+        "visual": "price",
+        "diagram": [
+          "Telegram",
+          "n8n",
+          "API",
+          "Website"
+        ]
+      },
+      {
+        "type": "Public demo",
+        "title": "Online quiz",
+        "description": "A public Vue project built around the experience of answering multiple-choice questions. The live demo lets you try the flow yourself.",
+        "stack": "Vue.js",
+        "link": "https://quiz-app-kappa-dun.vercel.app/",
+        "link_text": "Open the quiz",
+        "visual": "quiz",
+        "diagram": [
+          "Multiple-choice question",
+          "Option A",
+          "Option B",
+          "Option C"
+        ]
+      }
+    ],
+    "research": {
+      "label": "Education & research",
+      "title": "Can process data predict copper concentrate grade?",
+      "degree": "M.Sc. in Computer Engineering, AI and Robotics",
+      "university": "Islamic Azad University, Rafsanjan Branch",
+      "description": "That question shaped my master’s thesis. I used physics-based simulated flotation data to compare XGBoost, LightGBM, and CatBoost, then tuned their hyperparameters with Optuna and TPE.",
+      "stats": [
+        [
+          "259,200",
+          "simulated records"
+        ],
+        [
+          "22",
+          "research variables"
+        ],
+        [
+          "180",
+          "days of data"
+        ]
+      ]
+    },
+    "contact": {
+      "title": "Let’s talk about your project",
+      "description": "If you’re building an enterprise application, a web interface, or a tool around data, I’d be glad to hear what you need it to do.",
+      "email": "Send an email",
+      "github": "GitHub profile"
+    },
+    "lead": "I write software that makes data easier to work with.",
+    "projects_intro": "One project helps people register, another keeps prices current, and the third lets visitors try a quiz."
+  }
+}
