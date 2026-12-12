@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عباس بیک مداح (SkyWeb) — توسعه‌دهنده فرانت‌اند، متخصص Oracle APEX و پژوهشگر هوش مصنوعی</title>
+  <meta name="description"
+    content="وب‌سایت رزومه و پورتفولیوی دوزبانه عباس بیک مداح (SkyWeb)؛ توسعه‌دهنده فرانت‌اند (Vue.js)، متخصص Oracle APEX و پژوهشگر هوش مصنوعی و رباتیک.">
+
+  <!-- Google Fonts: Vazirmatn (Persian), Space Grotesk & Plus Jakarta Sans (English), JetBrains Mono (Code & Metrics) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            fa: ['Vazirmatn', 'system-ui', 'sans-serif'],
+            en: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Prevent theme & language flash before first paint -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('skyweb-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+        var savedLang = localStorage.getItem('skyweb-lang');
+        if (savedLang === 'en' || savedLang === 'fa') {
+          document.documentElement.setAttribute('lang', savedLang);
+          document.documentElement.setAttribute('dir', savedLang === 'fa' ? 'rtl' : 'ltr');
+        }
+      } catch (e) { }
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — OBSIDIAN CARBON & BURNISHED COPPER
+       ========================================================================== */
+    :root,
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0c0d10;
+      --surface: #14161b;
+      --surface-elevated: #1c1f27;
+      --ink: #f2f0ec;
+      --muted: #9499a6;
+      --border: #262a35;
+      --border-strong: #353b4a;
+      --accent: #d97742;
+      --accent-hover: #e58a58;
+      --accent-soft: rgba(217, 119, 66, 0.13);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.12);
+      --danger: #f87171;
+      --code-bg: #0f1116;
+      --grid-line: rgba(255, 255, 255, 0.03);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --surface-elevated: #efece4;
+      --ink: #17191e;
+      --muted: #5c616e;
+      --border: #e2ddd5;
+      --border-strong: #cbc4b8;
+      --accent: #b85625;
+      --accent-hover: #9d471d;
+      --accent-soft: rgba(184, 86, 37, 0.10);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.10);
+      --danger: #dc2626;
+      --code-bg: #14171f;
+      --grid-line: rgba(23, 25, 30, 0.045);
+    }
+
+    /* ==========================================================================
+       2. BASE TYPOGRAPHY, RTL/LTR & CRITICAL SVG RTL FIX
+       ========================================================================== */
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+      transition: background-color 200ms var(--ease), color 200ms var(--ease);
+    }
+
+    html[lang="fa"] body {
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      line-height: 1.8;
+    }
+
+    html[lang="en"] body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+
+    html[lang="en"] h1,
+    html[lang="en"] h2,
+    html[lang="en"] h3 {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Critical global SVG RTL fix: keeps all SVG coordinates & labels centered */
+    svg,
+    svg text,
+    svg tspan {
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+    }
+
+    [dir="rtl"] .icon-arrow {
+      transform: scaleX(-1);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    /* Hide scrollbars cleanly wherever applied */
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Architectural hairline grid backdrop */
+    .bg-grid-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 35%, transparent 100%);
+    }
+
+    /* Token-aware utility classes */
+    .bg-base {
+      background-color: var(--bg);
+    }
+
+    .bg-surface {
+      background-color: var(--surface);
+    }
+
+    .bg-elevated {
+      background-color: var(--surface-elevated);
+    }
+
+    .bg-code {
+      background-color: var(--code-bg);
+    }
+
+    .text-ink {
+      color: var(--ink);
+    }
+
+    .text-muted {
+      color: var(--muted);
+    }
+
+    .text-accent {
+      color: var(--accent);
+    }
+
+    .bg-accent {
+      background-color: var(--accent);
+    }
+
+    .bg-accent-soft {
+      background-color: var(--accent-soft);
+    }
+
+    .border-line {
+      border-color: var(--border);
+    }
+
+    .border-strong {
+      border-color: var(--border-strong);
+    }
+
+    .btn-copper {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      transition: background-color 180ms var(--ease), transform 140ms var(--ease);
+    }
+
+    .btn-copper:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-copper:active {
+      transform: scale(0.98);
+    }
+
+    .arch-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 180ms var(--ease), transform 180ms var(--ease);
+    }
+
+    .arch-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* Hero IDE Workbench — Zero Scrollbar Guaranteed */
+    .ide-card {
+      width: 100%;
+      max-width: 440px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .ide-header {
+      direction: ltr;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .ide-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .ide-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ide-tab {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11.5px;
+      line-height: 1.2;
+      padding: 5px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+      color: #9499a6;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+
+    .ide-tab:hover {
+      color: #f2f0ec;
+    }
+
+    .ide-tab.is-active {
+      background-color: rgba(217, 119, 66, 0.18);
+      border-color: rgba(217, 119, 66, 0.45);
+      color: #ffffff;
+    }
+
+    .ide-body {
+      padding: 14px 16px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 12px;
+      line-height: 1.65;
+      min-height: 148px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      margin: 0;
+    }
+
+    .ide-body::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Syntax highlighting tokens */
+    .tok-kw {
+      color: #e58a58;
+    }
+
+    .tok-fn {
+      color: #93c5fd;
+    }
+
+    .tok-str {
+      color: #6ee7b7;
+    }
+
+    .tok-num {
+      color: #fcd34d;
+    }
+
+    .tok-com {
+      color: #6b7280;
+      font-style: italic;
+    }
+
+    .overlay-hidden {
+      display: none;
+    }
+
+    .overlay-open {
+      display: flex;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ==========================================================================
+       3. PRINT CV STYLESHEET (Clean A4 PDF Export)
+       ========================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+
+      :root,
+      [data-theme="dark"],
+      [data-theme="light"] {
+        --bg: #FFFFFF !important;
+        --surface: #FFFFFF !important;
+        --surface-elevated: #F4F4F5 !important;
+        --ink: #111827 !important;
+        --muted: #4B5563 !important;
+        --border: #D1D5DB !important;
+        --border-strong: #9CA3AF !important;
+        --accent: #9d471d !important;
+        --accent-soft: #FDEEE6 !important;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+        font-size: 10pt;
+      }
+
+      header,
+      .bg-grid-layer,
+      .no-print,
+      #cmd-modal,
+      #case-modal,
+      #mobile-drawer,
+      #toast-region,
+      #contact-form-wrap,
+      #ide-card {
+        display: none !important;
+      }
+
+      section {
+        padding-block: 1rem !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen antialiased">
+
+  <!-- Hidden file input for instant portrait upload & preview -->
+  <input id="portrait-file-input" type="file" accept="image/*" class="hidden" aria-label="انتخاب عکس پرتره">
+
+  <!-- Skip link -->
+  <a href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-50 btn-copper px-4 py-2 rounded-lg text-sm font-semibold"
+    data-i18n="skip">پرش به محتوای اصلی</a>
+
+  <!-- Top copper hairline & architectural grid -->
+  <div class="fixed top-0 inset-x-0 h-[2px] z-50 pointer-events-none"
+    style="background: linear-gradient(90deg, transparent 5%, var(--accent) 50%, transparent 95%); opacity: 0.85;">
+  </div>
+  <div class="bg-grid-layer" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       1. STICKY HEADER
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-line backdrop-blur-md"
+    style="background-color: color-mix(in srgb, var(--bg) 86%, transparent);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Lockup with 36px Circular Avatar -->
+      <a href="#top" class="flex items-center gap-3 min-h-[44px]">
+        <div
+          class="w-9 h-9 rounded-full overflow-hidden border border-strong bg-elevated shrink-0 flex items-center justify-center">
+          <img id="nav-avatar-img" src="./abbas-beik-maddah-portrait.webp" alt="عباس بیک مداح"
+            class="w-full h-full object-cover object-top">
+          <span id="nav-avatar-fallback" class="hidden font-mono text-xs font-bold text-accent">AB</span>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="text-sm font-bold text-ink" data-i18n="brand.name">عباس بیک مداح</span>
+          <span class="font-mono text-[11px] tracking-widest text-muted" dir="ltr">SKYWEB</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
+        <a href="#about"
+          class="px-3 py-2 rounded-lg text-sm font-medium text-muted hover:text-ink hover:bg-elevated transition-colors"
+          data-i18n="nav.about">درباره من</a>
+        <a href="#research"
+          class="px-3 py-2 rounded-lg text-sm font-medium text-muted hover:text-ink hover:bg-elevated transition-colors"
+          data-i18n="nav.research">آزمایشگاه پژوهش</a>
+        <a href="#projects"
+          class="px-3 py-2 rounded-lg text-sm font-medium text-muted hover:text-ink hover:bg-elevated transition-colors"
+          data-i18n="nav.projects">پروژه‌ها</a>
+        <a href="#skills"
+          class="px-3 py-2 rounded-lg text-sm font-medium text-muted hover:text-ink hover:bg-elevated transition-colors"
+          data-i18n="nav.skills">مهارت‌ها</a>
+        <a href="#journey"
+          class="px-3 py-2 rounded-lg text-sm font-medium text-muted hover:text-ink hover:bg-elevated transition-colors"
+          data-i18n="nav.journey">مسیر حرفه‌ای</a>
+        <a href="#contact"
+          class="px-3 py-2 rounded-lg text-sm font-medium text-muted hover:text-ink hover:bg-elevated transition-colors"
+          data-i18n="nav.contact">تماس</a>
+      </nav>
+
+      <!-- Header Controls -->
+      <div class="flex items-center gap-2">
+        <!-- Command Palette Trigger -->
+        <button type="button" id="open-cmd-btn"
+          class="hidden sm:inline-flex items-center gap-2 h-9 px-3 rounded-lg bg-surface border border-line text-xs text-muted hover:text-ink hover:border-strong transition-colors"
+          aria-label="Open Command Palette">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <span data-i18n="cmd.trigger">جستجو</span>
+          <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-elevated border border-line text-ink"
+            dir="ltr">⌘K</kbd>
+        </button>
+
+        <!-- Language Switcher (FA | EN) -->
+        <div class="inline-flex items-center p-0.5 rounded-lg bg-surface border border-line h-9" role="group"
+          aria-label="Language switcher">
+          <button type="button" id="lang-fa" class="px-2.5 h-7 rounded-md text-xs font-semibold transition-colors"
+            aria-pressed="true">FA</button>
+          <button type="button" id="lang-en" class="px-2.5 h-7 rounded-md text-xs font-semibold transition-colors"
+            aria-pressed="false">EN</button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button type="button" id="theme-toggle"
+          class="w-9 h-9 rounded-lg bg-surface border border-line flex items-center justify-center text-ink hover:border-strong transition-colors"
+          aria-label="Toggle theme">
+          <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="hidden" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button type="button" id="mobile-menu-btn"
+          class="lg:hidden w-9 h-9 rounded-lg bg-surface border border-line flex items-center justify-center text-ink"
+          aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ======================================================================
+         2. ASYMMETRIC HERO SECTION (BIO + COMPACT PORTRAIT + WIDE IDE WORKBENCH)
+         ====================================================================== -->
+    <section id="top" class="border-b border-line py-12 sm:py-16 lg:py-20">
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_440px] gap-10 lg:gap-12 items-start">
+
+        <!-- Column 1: Bio, CTAs & 3 Engineering Metrics -->
+        <div id="about" class="flex flex-col items-start min-w-0">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-line text-xs font-medium text-muted mb-5">
+            <span class="w-2 h-2 rounded-full"
+              style="background-color: var(--emerald); box-shadow: 0 0 0 3px var(--emerald-soft);"></span>
+            <span data-i18n="hero.badge">مهندس نرم‌افزار، فرانت‌اند و هوش مصنوعی</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink leading-tight mb-4" data-i18n="hero.h1">
+            عباس بیک مداح
+          </h1>
+
+          <p class="text-base sm:text-lg font-semibold text-accent mb-4" data-i18n="hero.role">
+            توسعه‌دهنده فرانت‌اند (Vue.js)، متخصص Oracle APEX و پژوهشگر هوش مصنوعی
+          </p>
+
+          <p class="text-sm sm:text-base text-muted max-w-2xl mb-7" data-i18n="hero.bio">
+            برنامه‌نویس وب و سامانه‌های داده‌محور با تمرکز بر طراحی رابط‌های کاربری سریع و تمیز با Vue.js، توسعه
+            سامانه‌های سازمانی در Oracle APEX، پیاده‌سازی اتوماسیون‌های هوشمند با n8n و مدل‌سازی یادگیری ماشین با
+            Python.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-3 mb-9 no-print">
+            <a href="#projects"
+              class="btn-copper inline-flex items-center gap-2 h-11 px-5 rounded-xl text-sm font-semibold">
+              <span data-i18n="hero.ctaProjects">مشاهده پروژه‌ها</span>
+              <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <button type="button" onclick="window.print()"
+              class="inline-flex items-center gap-2 h-11 px-4 rounded-xl bg-surface border border-strong text-sm font-semibold text-ink hover:border-accent transition-colors">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect width="12" height="8" x="6" y="14" />
+              </svg>
+              <span data-i18n="hero.ctaPrint">چاپ / دانلود رزومه</span>
+            </button>
+            <a href="#contact"
+              class="inline-flex items-center gap-2 h-11 px-4 rounded-xl border border-line text-sm font-medium text-muted hover:text-ink hover:bg-surface transition-colors"
+              data-i18n="hero.ctaContact">
+              ارتباط با من
+            </a>
+          </div>
+
+          <!-- 3 Engineering Metrics -->
+          <div class="w-full grid grid-cols-3 gap-4 pt-6 border-t border-line">
+            <div>
+              <div class="font-mono tabular-nums text-2xl sm:text-3xl font-bold text-accent" dir="ltr">+10</div>
+              <div class="text-xs sm:text-sm text-muted mt-1" data-i18n="hero.stat1Lbl">پروژه‌های وب و سازمانی</div>
+            </div>
+            <div class="border-s border-line ps-4">
+              <div class="font-mono tabular-nums text-2xl sm:text-3xl font-bold text-ink" dir="ltr">+5</div>
+              <div class="text-xs sm:text-sm text-muted mt-1" data-i18n="hero.stat2Lbl">سال تجربه برنامه‌نویسی</div>
+            </div>
+            <div class="border-s border-line ps-4">
+              <div class="font-mono tabular-nums text-2xl sm:text-3xl font-bold text-ink" dir="ltr">+15</div>
+              <div class="text-xs sm:text-sm text-muted mt-1" data-i18n="hero.stat3Lbl">فناوری و ابزار تخصصی</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Compact Portrait Frame (250px) + Full-Width 440px IDE Workbench -->
+        <div class="flex flex-col items-center gap-5 w-full">
+
+          <!-- Compact Portrait Card (max-width 250px, 4/5 aspect, 1px border, NO glow, NO company label) -->
+          <div class="w-full max-w-[250px] mx-auto flex flex-col items-center gap-2.5">
+            <div
+              class="relative group w-full aspect-[4/5] rounded-2xl overflow-hidden border border-strong bg-surface flex items-center justify-center">
+              <img id="hero-portrait-img" src="./abbas-beik-maddah-portrait.webp" alt="عباس بیک مداح"
+                class="w-full h-full object-cover object-top">
+
+              <!-- Clean Interactive Fallback (shown only if image fails to load) -->
+              <div id="hero-portrait-placeholder"
+                class="hidden absolute inset-0 flex-col items-center justify-center text-center p-5 bg-surface gap-3">
+                <div
+                  class="w-16 h-16 rounded-full border border-strong bg-elevated flex items-center justify-center text-muted">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </div>
+                <button type="button" id="placeholder-upload-btn"
+                  class="btn-copper px-3.5 py-2 rounded-lg text-xs font-semibold" data-i18n="photo.select">
+                  انتخاب عکس پرتره
+                </button>
+                <p class="text-[11px] text-muted leading-relaxed" data-i18n="photo.helper">
+                  برای نمایش فوری عکس یا قرار دادن کنار index.html
+                </p>
+              </div>
+
+              <!-- Subtle Hover "Change Photo" Button -->
+              <button type="button" id="change-photo-btn"
+                class="no-print hidden absolute bottom-2.5 inset-x-2.5 py-1.5 rounded-lg bg-black/70 text-white text-xs font-medium opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity items-center justify-center gap-1.5"
+                aria-label="تغییر عکس پرتره">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path
+                    d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                  <circle cx="12" cy="13" r="3" />
+                </svg>
+                <span data-i18n="photo.change">تغییر عکس</span>
+              </button>
+            </div>
+
+            <!-- Download HTML with Embedded Photo (appears after local upload) -->
+            <button type="button" id="download-baked-btn"
+              class="no-print hidden w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-surface border border-strong text-xs font-semibold text-ink hover:border-accent hover:text-accent transition-colors">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span data-i18n="photo.downloadBaked">دانلود HTML با عکس</span>
+            </button>
+          </div>
+
+          <!-- Wide, Scrollbar-Free Interactive Code Workbench (dir="ltr") -->
+          <div id="ide-card" dir="ltr"
+            class="ide-card rounded-2xl overflow-hidden border border-strong bg-code text-gray-200">
+            <div class="ide-header">
+              <!-- Window Dots on Left -->
+              <div class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+              </div>
+              <!-- Single-Row Zero-Scrollbar Tabs -->
+              <div class="ide-tabs" role="tablist" aria-label="Code Workbench Tabs">
+                <button type="button" role="tab" aria-selected="true" class="ide-tab is-active"
+                  data-ide="vue">Portfolio.vue</button>
+                <button type="button" role="tab" aria-selected="false" class="ide-tab"
+                  data-ide="sql">ProductionKPI.sql</button>
+                <button type="button" role="tab" aria-selected="false" class="ide-tab"
+                  data-ide="py">SoftSensor.py</button>
+              </div>
+            </div>
+
+            <pre class="ide-body"><code id="ide-code"></code></pre>
+
+            <div
+              class="flex items-center justify-between gap-2 px-3.5 py-2.5 border-t border-white/10 bg-white/[0.02] text-[11.5px] font-mono">
+              <span id="ide-status" class="text-gray-400 truncate"></span>
+              <button type="button" id="ide-action"
+                class="shrink-0 px-2.5 py-1 rounded-md bg-[#d97742]/20 border border-[#d97742]/45 text-gray-100 hover:bg-[#d97742]/30 transition-colors font-sans text-xs font-medium"></button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. INTERACTIVE AI RESEARCH LAB (M.SC. THESIS SHOWCASE)
+         ====================================================================== -->
+    <section id="research" class="border-b border-line py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <!-- <span class="font-mono text-xs font-semibold tracking-widest text-accent uppercase block mb-2" dir="ltr">01
+              // AI RESEARCH LAB</span> -->
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink" data-i18n="lab.title">آزمایشگاه پژوهش هوش مصنوعی
+              (پایان‌نامه ارشد)</h2>
+          </div>
+          <p class="text-sm text-muted max-w-xl" data-i18n="lab.subtitle">
+            کارشناسی ارشد مهندسی کامپیوتر (هوش مصنوعی و رباتیک) — دانشگاه آزاد اسلامی واحد رفسنجان.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Controls & Summary -->
+          <div class="lg:col-span-5 arch-card rounded-2xl p-6 flex flex-col justify-between gap-6">
+            <div>
+              <h3 class="text-lg font-bold text-ink mb-2" data-i18n="lab.thesisTitle">
+                پیش‌بینی عیار کنسانتره مس با الگوریتم‌های تقویتی گرادیانی و بهینه‌سازی ابرپارامترها
+              </h3>
+              <p class="text-sm text-muted mb-5" data-i18n="lab.thesisDesc">
+                مدل‌سازی سنسور نرم (Soft Sensor) روی ۲۵۹٬۲۰۰ رکورد دقیقه‌ای (۱۸۰ روز، ۲۲ متغیر) با مقایسه الگوریتم‌های
+                XGBoost، LightGBM و CatBoost پیش و پس از بهینه‌سازی با Optuna (TPE).
+              </p>
+
+              <div class="mb-4">
+                <span class="block text-xs font-semibold text-ink mb-2" data-i18n="lab.algoLabel">انتخاب الگوریتم</span>
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Algorithm selector">
+                  <button type="button"
+                    class="algo-btn font-mono text-xs font-semibold px-3 py-2 rounded-lg border transition-colors"
+                    data-algo="xgb">XGBoost</button>
+                  <button type="button"
+                    class="algo-btn font-mono text-xs font-semibold px-3 py-2 rounded-lg border transition-colors"
+                    data-algo="lgbm">LightGBM</button>
+                  <button type="button"
+                    class="algo-btn font-mono text-xs font-semibold px-3 py-2 rounded-lg border transition-colors"
+                    data-algo="cat">CatBoost</button>
+                </div>
+              </div>
+
+              <div>
+                <span class="block text-xs font-semibold text-ink mb-2" data-i18n="lab.optLabel">حالت بهینه‌سازی</span>
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Optimization mode">
+                  <button type="button"
+                    class="opt-btn text-xs font-semibold px-3 py-2 rounded-lg border transition-colors"
+                    data-opt="baseline" data-i18n="lab.optBase">مدل پایه (Baseline)</button>
+                  <button type="button"
+                    class="opt-btn text-xs font-semibold px-3 py-2 rounded-lg border transition-colors"
+                    data-opt="optuna" data-i18n="lab.optTuned">بهینه‌شده با Optuna TPE</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-4 border-t border-line text-center">
+              <div class="p-2.5 rounded-lg bg-elevated border border-line">
+                <div class="font-mono tabular-nums text-sm font-bold text-ink" dir="ltr">259,200</div>
+                <div class="text-[11px] text-muted" data-i18n="lab.dRows">رکورد</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-elevated border border-line">
+                <div class="font-mono tabular-nums text-sm font-bold text-ink" dir="ltr">22</div>
+                <div class="text-[11px] text-muted" data-i18n="lab.dVars">متغیر</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-elevated border border-line">
+                <div class="font-mono tabular-nums text-sm font-bold text-ink" dir="ltr">180</div>
+                <div class="text-[11px] text-muted" data-i18n="lab.dDays">روز</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Chart (Strictly LTR) -->
+          <div class="lg:col-span-7 arch-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs text-muted" dir="ltr">ACTUAL VS PREDICTED // Cu% GRADE</span>
+              <div class="flex items-center gap-4 text-xs text-muted">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-3 h-0.5 bg-gray-400 inline-block"></span>
+                  <span data-i18n="lab.legendActual">مقدار واقعی</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-3 h-0.5 bg-accent inline-block"></span>
+                  <span data-i18n="lab.legendPred">پیش‌بینی مدل</span>
+                </span>
+              </div>
+            </div>
+
+            <div id="chart-stage"
+              class="relative w-full h-56 rounded-xl bg-elevated border border-line overflow-hidden cursor-crosshair">
+              <svg dir="ltr" viewBox="0 0 600 220" width="100%" height="100%" preserveAspectRatio="none">
+                <line x1="0" y1="45" x2="600" y2="45" stroke="var(--border)" stroke-dasharray="4 4" />
+                <line x1="0" y1="110" x2="600" y2="110" stroke="var(--border)" stroke-dasharray="4 4" />
+                <line x1="0" y1="175" x2="600" y2="175" stroke="var(--border)" stroke-dasharray="4 4" />
+                <path id="path-actual" fill="none" stroke="var(--muted)" stroke-width="1.75" opacity="0.65" />
+                <path id="path-pred" fill="none" stroke="var(--accent)" stroke-width="2.4" />
+                <line id="chart-crosshair" x1="300" y1="0" x2="300" y2="220" stroke="var(--accent)" stroke-width="1"
+                  stroke-dasharray="3 3" opacity="0" />
+                <circle id="dot-actual" cx="300" cy="110" r="4" fill="var(--muted)" opacity="0" />
+                <circle id="dot-pred" cx="300" cy="110" r="4.5" fill="var(--accent)" opacity="0" />
+              </svg>
+              <div id="chart-tooltip"
+                class="absolute top-2.5 start-2.5 px-2.5 py-1.5 rounded-lg bg-base/90 border border-strong font-mono text-[11px] flex gap-3 pointer-events-none"
+                dir="ltr">
+                <span>t: 14:20</span>
+                <span class="text-muted">Actual: 24.8%</span>
+                <span class="text-accent">Pred: 24.7%</span>
+              </div>
+            </div>
+
+            <!-- Live KPI Readouts (4 Metrics: R², RMSE, MAE, Improvement) -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="p-3 rounded-xl bg-elevated border border-line">
+                <span class="font-mono text-[11px] text-muted block" dir="ltr">R² SCORE</span>
+                <span id="lab-r2" class="font-mono tabular-nums text-lg font-bold" style="color: var(--emerald);"
+                  dir="ltr">0.964</span>
+              </div>
+              <div class="p-3 rounded-xl bg-elevated border border-line">
+                <span class="font-mono text-[11px] text-muted block" dir="ltr">RMSE</span>
+                <span id="lab-rmse" class="font-mono tabular-nums text-lg font-bold text-ink" dir="ltr">0.312</span>
+              </div>
+              <div class="p-3 rounded-xl bg-elevated border border-line">
+                <span class="font-mono text-[11px] text-muted block" dir="ltr">MAE</span>
+                <span id="lab-mae" class="font-mono tabular-nums text-lg font-bold text-ink" dir="ltr">0.241</span>
+              </div>
+              <div class="p-3 rounded-xl bg-elevated border border-line">
+                <span class="font-mono text-[11px] text-muted block" dir="ltr">IMPROVEMENT</span>
+                <span id="lab-imp" class="font-mono tabular-nums text-lg font-bold text-accent" dir="ltr">+35.8%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. PROJECTS SHOWCASE (8 REAL PROJECTS + FILTERS + CASE STUDY MODAL)
+         ====================================================================== -->
+    <section id="projects" class="border-b border-line py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
+          <div>
+            <!-- <span class="font-mono text-xs font-semibold tracking-widest text-accent uppercase block mb-2" dir="ltr">02
+              // PROJECTS</span> -->
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink" data-i18n="projects.title">پروژه‌های منتخب</h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2 no-print" role="group" aria-label="Project Filters">
+            <button type="button"
+              class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors" data-filter="all"
+              data-i18n="projects.fAll">همه</button>
+            <button type="button"
+              class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors" data-filter="web"
+              data-i18n="projects.fWeb">وب و فرانت‌اند</button>
+            <button type="button"
+              class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors"
+              data-filter="apex" data-i18n="projects.fApex">سازمانی و APEX</button>
+            <button type="button"
+              class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors" data-filter="ai"
+              data-i18n="projects.fAi">اتوماسیون و هوش مصنوعی</button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. SKILLS MATRIX (3 STRUCTURED COLUMNS, ZERO PERCENTAGE BARS)
+         ====================================================================== -->
+    <section id="skills" class="border-b border-line py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <!-- <span class="font-mono text-xs font-semibold tracking-widest text-accent uppercase block mb-2" dir="ltr">03
+              // SKILLS MATRIX</span> -->
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink" data-i18n="skills.title">مهارت‌ها و فناوری‌های
+              تخصصی</h2>
+          </div>
+          <p class="text-sm text-muted max-w-lg" data-i18n="skills.subtitle">
+            انتخاب ابزار دقیق برای هر لایه از نرم‌افزار؛ تمرکز بر کارایی، خوانایی کد و نگهداری بلندمدت.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <article class="arch-card rounded-2xl p-6 flex flex-col gap-4">
+            <span class="font-mono text-xs text-accent" dir="ltr">01 // FRONT-END &amp; WEB CRAFT</span>
+            <h3 class="text-lg font-bold text-ink" data-i18n="skills.c1Title">فرانت‌اند و مهندسی وب</h3>
+            <p class="text-sm text-muted" data-i18n="skills.c1Desc">طراحی و پیاده‌سازی رابط‌های مدرن، واکنش‌گرا و
+              استاندارد با پشتیبانی دقیق از RTL و LTR.</p>
+            <div class="flex flex-wrap gap-2 pt-2" dir="ltr">
+              <span
+                class="font-mono text-xs px-2.5 py-1 rounded-md bg-elevated border border-line text-ink">Vue.js</span>
+              <span
+                class="font-mono text-xs px-2.5 py-1 rounded-md bg-elevated border border-line text-ink">Vuetify</span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-elevated border border-line text-ink">JavaScript
+                ES6+</span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-elevated border border-line text-ink">Tailwind
+                CSS</span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-elevated border border-line text-ink">HTML5 /
+                CSS3</span>
+              <span
+                class="font-mono text-xs px-2.5 py-1 rounded-md bg-elevated border border-line text-ink">SweetAlert2</span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-elevated border border-line text-ink">Responsive
+                &amp; RTL</span>
+            </div>
+          </article>
+
+          <article class="arch-card rounded-2xl p-6 flex flex-col gap-4">
+            <span class="font-mono text-xs text-accent" dir="ltr">02 // ORACLE APEX &amp; DATA</span>
+            <h3 class="text-lg font-bold text-ink" data-i18n="skills.c2Title">Oracle APEX و داده‌های سازمانی</h3>
+            <p class="text-sm text-muted" data-i18n="skills.c2Desc">طراحی فرم‌ها، گزارش‌های عملیاتی، Interactive Grid و
+              مدل‌سازی پایگاه‌داده در مقیاس سازمانی.</p>
+            <div class="flex flex-wrap gap-2 pt-2" dir="ltr">
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-elevated border border-line text-ink">Oracle APEX
+                23.1</span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-elevated border border-line text-ink">PL/SQL
+                &amp; SQL</span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-elevated border border-line text-ink">Interactive
+                Grid</span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-elevated border border-line text-ink">Dynamic
+                Actions</span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-elevated border border-line text-ink">ORDS</span>
+              <span
+                class="font-mono text-xs px-2.5 py-1 rounded-md bg-elevated border border-line text-ink">MySQL</span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-elevated border border-line text-ink">Baserow
+                API</span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-elevated border border-line text-ink">Data
+                Modeling</span>
+            </div>
+          </article>
+
+          <article class="arch-card rounded-2xl p-6 flex flex-col gap-4">
+            <span class="font-mono text-xs text-accent" dir="ltr">03 // AI, AUTOMATION &amp; DEVOPS</span>
+            <h3 class="text-lg font-bold text-ink" data-i18n="skills.c3Title">هوش مصنوعی، اتوماسیون و زیرساخت</h3>
+            <p class="text-sm text-muted" data-i18n="skills.c3Desc">پیاده‌سازی مدل‌های یادگیری ماشین، ساخت گردش‌کارهای
+              خودکار و استقرار سرویس‌ها روی سرور لینوکس.</p>
+            <div class="flex flex-wrap gap-2 pt-2" dir="ltr">
+              <span
+                class="font-mono text-xs px-2.5 py-1 rounded-md bg-elevated border border-line text-ink">Python</span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-elevated border border-line text-ink">XGBoost /
+                LightGBM</span>
+              <span
+                class="font-mono text-xs px-2.5 py-1 rounded-md bg-elevated border border-line text-ink">CatBoost</span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-elevated border border-line text-ink">Optuna
+                TPE</span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-elevated border border-line text-ink">n8n
+                Automation</span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-elevated border border-line text-ink">PHP REST
+                API</span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-elevated border border-line text-ink">Git /
+                GitHub</span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-elevated border border-line text-ink">Linux
+                VPS</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. CAREER & EDUCATION TIMELINE
+         ====================================================================== -->
+    <section id="journey" class="border-b border-line py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <!-- <span class="font-mono text-xs font-semibold tracking-widest text-accent uppercase block mb-2" dir="ltr">04 //
+            CAREER &amp; EDUCATION</span> -->
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink" data-i18n="journey.title">مسیر حرفه‌ای و تحصیلی</h2>
+        </div>
+
+        <div
+          class="relative ps-7 flex flex-col gap-6 before:content-[''] before:absolute before:top-2 before:bottom-2 before:start-[7px] before:w-[2px] before:bg-border">
+          <article class="relative arch-card rounded-2xl p-6">
+            <span class="absolute top-7 -start-7 w-4 h-4 rounded-full bg-base border-2 border-accent"
+              aria-hidden="true"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-accent-soft text-accent text-xs font-semibold"
+                data-i18n="journey.j1Tag">مهندسی نرم‌افزار سازمانی</span>
+              <span class="font-mono tabular-nums text-xs text-muted" dir="ltr">2023 — Present</span>
+            </div>
+            <h3 class="text-lg font-bold text-ink mb-2" data-i18n="journey.j1Role">توسعه‌دهنده سامانه‌های سازمانی و
+              Oracle APEX</h3>
+            <p class="text-sm text-muted" data-i18n="journey.j1Desc">
+              طراحی و پیاده‌سازی سامانه‌های داخلی آمار و اطلاعات تولید، فرم‌های ثبت داده، Interactive Gridها، شاخص‌های
+              عملکردی مهندسی (KPI)، اعتبارسنجی تاریخ شمسی و بهینه‌سازی فرآیندهای PL/SQL در Oracle APEX.
+            </p>
+          </article>
+
+          <article class="relative arch-card rounded-2xl p-6">
+            <span class="absolute top-7 -start-7 w-4 h-4 rounded-full bg-base border-2 border-strong"
+              aria-hidden="true"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span
+                class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-elevated border border-line text-ink">SkyWeb</span>
+              <span class="font-mono tabular-nums text-xs text-muted" dir="ltr">2021 — Present</span>
+            </div>
+            <h3 class="text-lg font-bold text-ink mb-2" data-i18n="journey.j2Role">مهندس فرانت‌اند (Vue.js) و اتوماسیون
+              هوشمند</h3>
+            <p class="text-sm text-muted" data-i18n="journey.j2Desc">
+              توسعه وب‌اپلیکیشن‌های تجاری و پورتال‌های تحت وب با Vue.js و Vuetify، ساخت REST APIهای سبک با PHP/MySQL و
+              Baserow، و پیاده‌سازی گردش‌کارهای خودکار با n8n و ربات‌های تلگرام.
+            </p>
+          </article>
+
+          <article class="relative arch-card rounded-2xl p-6">
+            <span class="absolute top-7 -start-7 w-4 h-4 rounded-full bg-base border-2 border-strong"
+              aria-hidden="true"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-elevated border border-line text-xs text-muted"
+                data-i18n="journey.j3Tag">تحصیلات تکمیلی</span>
+              <span class="font-mono tabular-nums text-xs text-muted" dir="ltr">M.Sc. · Defended</span>
+            </div>
+            <h3 class="text-lg font-bold text-ink mb-2" data-i18n="journey.j3Role">کارشناسی ارشد مهندسی کامپیوتر — هوش
+              مصنوعی و رباتیک</h3>
+            <p class="text-sm text-muted" data-i18n="journey.j3Desc">
+              دانشگاه آزاد اسلامی واحد رفسنجان؛ دفاع موفق از پایان‌نامه پیش‌بینی عیار کنسانتره مس با الگوریتم‌های
+              Gradient Boosting و Optuna همراه با پذیرش مقاله علمی.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. CONTACT SECTION + ONE-CLICK COPY + ACCESSIBLE FORM
+         ====================================================================== -->
+    <section id="contact" class="py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <!-- <span class="font-mono text-xs font-semibold tracking-widest text-accent uppercase block mb-2" dir="ltr">05
+              // CONTACT</span> -->
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink" data-i18n="contact.title">ارتباط و شروع همکاری</h2>
+          </div>
+          <p class="text-sm text-muted max-w-lg" data-i18n="contact.subtitle">
+            برای همکاری در پروژه‌های Vue.js، توسعه Oracle APEX یا پیاده‌سازی اتوماسیون‌های هوشمند در دسترس هستم.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Direct Contact -->
+          <div class="lg:col-span-5 arch-card rounded-2xl p-6 flex flex-col justify-between gap-2">
+            <div>
+              <span class="font-mono text-xs text-accent block mb-4" dir="ltr">DIRECT CHANNELS</span>
+
+              <div class="flex items-center justify-between gap-3 py-3.5 border-b border-line">
+                <div class="min-w-0">
+                  <div class="text-xs text-muted" data-i18n="contact.emailLbl">ایمیل مستقیم</div>
+                  <div class="font-mono text-sm text-ink truncate" dir="ltr">abbasBeikmaddah@gmail.com</div>
+                </div>
+                <button type="button"
+                  class="copy-trigger no-print shrink-0 px-3 py-1.5 rounded-lg bg-elevated border border-line text-xs font-medium text-ink hover:border-accent transition-colors"
+                  data-copy="abbasBeikmaddah@gmail.com" data-i18n="contact.copy">کپی</button>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 py-3.5 border-b border-line">
+                <div>
+                  <div class="text-xs text-muted" data-i18n="contact.phoneLbl">شماره تماس</div>
+                  <div class="font-mono tabular-nums text-sm text-ink" dir="ltr">09156060811</div>
+                </div>
+                <button type="button"
+                  class="copy-trigger no-print shrink-0 px-3 py-1.5 rounded-lg bg-elevated border border-line text-xs font-medium text-ink hover:border-accent transition-colors"
+                  data-copy="09156060811" data-i18n="contact.copy">کپی</button>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 py-3.5">
+                <div>
+                  <div class="text-xs text-muted">GitHub</div>
+                  <div class="font-mono text-sm text-ink" dir="ltr">github.com/SkyWeb20</div>
+                </div>
+                <a href="https://github.com/SkyWeb20" target="_blank" rel="noopener noreferrer"
+                  class="no-print shrink-0 px-3 py-1.5 rounded-lg bg-elevated border border-line text-xs font-medium text-ink hover:border-accent transition-colors"
+                  data-i18n="contact.open">مشاهده</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div id="contact-form-wrap" class="lg:col-span-7 arch-card rounded-2xl p-6">
+            <form id="contact-form" novalidate class="flex flex-col gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="f-name" class="block text-xs font-semibold text-ink mb-1.5" data-i18n="form.name">نام و
+                    نام خانوادگی</label>
+                  <input id="f-name" type="text" required autocomplete="name"
+                    class="w-full h-11 px-3.5 rounded-xl bg-elevated border border-line text-sm text-ink focus:border-accent focus:outline-none">
+                  <p id="err-name" class="hidden text-xs mt-1" style="color: var(--danger);" role="alert"></p>
+                </div>
+                <div>
+                  <label for="f-email" class="block text-xs font-semibold text-ink mb-1.5"
+                    data-i18n="form.email">ایمیل</label>
+                  <input id="f-email" type="email" dir="ltr" required autocomplete="email"
+                    class="w-full h-11 px-3.5 rounded-xl bg-elevated border border-line text-sm text-ink focus:border-accent focus:outline-none">
+                  <p id="err-email" class="hidden text-xs mt-1" style="color: var(--danger);" role="alert"></p>
+                </div>
+              </div>
+
+              <div>
+                <label for="f-msg" class="block text-xs font-semibold text-ink mb-1.5" data-i18n="form.message">متن
+                  پیام</label>
+                <textarea id="f-msg" rows="4" required
+                  class="w-full p-3.5 rounded-xl bg-elevated border border-line text-sm text-ink focus:border-accent focus:outline-none"></textarea>
+                <p id="err-msg" class="hidden text-xs mt-1" style="color: var(--danger);" role="alert"></p>
+              </div>
+
+              <div>
+                <button type="submit" class="btn-copper h-11 px-6 rounded-xl text-sm font-semibold"
+                  data-i18n="form.submit">ارسال و آماده‌سازی پیام</button>
+              </div>
+            </form>
+
+            <div id="form-success" class="hidden p-5 rounded-xl bg-accent-soft border border-accent" role="status"
+              aria-live="polite">
+              <h3 class="text-base font-bold text-ink mb-1" data-i18n="form.okTitle">پیام شما آماده ارسال است</h3>
+              <p class="text-sm text-muted mb-4" data-i18n="form.okBody">می‌توانید همین حالا پیام را در برنامه ایمیل خود
+                باز کنید یا پیام جدیدی بنویسید.</p>
+              <div class="flex flex-wrap gap-2">
+                <a id="mailto-link" href="#"
+                  class="btn-copper inline-flex items-center h-9 px-4 rounded-lg text-xs font-semibold"
+                  data-i18n="form.openMail">باز کردن در ایمیل</a>
+                <button type="button" id="reset-form-btn"
+                  class="inline-flex items-center h-9 px-4 rounded-lg bg-surface border border-strong text-xs font-semibold text-ink"
+                  data-i18n="form.newMsg">پیام جدید</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="border-t border-line py-7 text-xs text-muted">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4">
+      <p data-i18n="footer.copy">© ۲۰۲۶ عباس بیک مداح · SkyWeb. تمامی حقوق محفوظ است.</p>
+      <div class="flex items-center gap-3 no-print">
+        <span><span data-i18n="footer.hint">منوی سریع:</span> <kbd
+            class="font-mono px-1.5 py-0.5 rounded bg-surface border border-line text-ink" dir="ltr">⌘K</kbd></span>
+        <a href="#top"
+          class="px-3 py-1.5 rounded-lg border border-line hover:text-ink hover:bg-surface transition-colors"
+          data-i18n="footer.top">بازگشت به بالا</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       COMMAND PALETTE MODAL (Ctrl+K / ⌘K)
+       ======================================================================== -->
+  <div id="cmd-modal"
+    class="overlay-hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm items-center justify-center p-4" role="dialog"
+    aria-modal="true" aria-label="Command Palette">
+    <div class="w-full max-w-lg rounded-2xl bg-surface border border-strong overflow-hidden shadow-2xl">
+      <div class="flex items-center gap-3 px-4 py-3 border-b border-line">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.75"
+          stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input id="cmd-input" type="text" autocomplete="off"
+          class="w-full bg-transparent text-sm text-ink focus:outline-none"
+          placeholder="جستجوی بخش‌ها، پروژه‌ها یا دستورات...">
+        <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-elevated border border-line text-muted"
+          dir="ltr">ESC</kbd>
+      </div>
+      <ul id="cmd-list" class="max-h-72 overflow-y-auto p-2 flex flex-col gap-1" role="listbox"></ul>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CASE STUDY MODAL
+       ======================================================================== -->
+  <div id="case-modal"
+    class="overlay-hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm items-center justify-center p-4" role="dialog"
+    aria-modal="true" aria-labelledby="case-title">
+    <div
+      class="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl bg-surface border border-strong p-6 flex flex-col gap-5 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-line">
+        <div>
+          <span id="case-domain" class="font-mono text-xs text-accent" dir="ltr"></span>
+          <h3 id="case-title" class="text-xl font-bold text-ink mt-1"></h3>
+        </div>
+        <button type="button" id="case-close"
+          class="w-9 h-9 rounded-lg bg-elevated border border-line flex items-center justify-center text-ink hover:border-accent"
+          aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="case-mockup"
+        class="w-full h-40 rounded-xl bg-elevated border border-line flex items-center justify-center p-4"></div>
+
+      <div>
+        <h4 class="text-sm font-bold text-ink mb-1.5" data-i18n="case.problem">مسئله و هدف</h4>
+        <p id="case-problem" class="text-sm text-muted"></p>
+      </div>
+
+      <div>
+        <h4 class="text-sm font-bold text-ink mb-1.5" data-i18n="case.solution">معماری و نکات فنی</h4>
+        <ul id="case-solution" class="list-disc ps-5 flex flex-col gap-1.5 text-sm text-muted"></ul>
+      </div>
+
+      <div>
+        <h4 class="text-sm font-bold text-ink mb-2" data-i18n="case.stack">فناوری‌ها</h4>
+        <div id="case-stack" class="flex flex-wrap gap-2" dir="ltr"></div>
+      </div>
+
+      <div id="case-link-wrap" class="pt-4 border-t border-line"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MOBILE NAVIGATION DRAWER
+       ======================================================================== -->
+  <div id="mobile-drawer" class="overlay-hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm justify-start"
+    role="dialog" aria-modal="true" aria-label="Mobile menu">
+    <div class="w-72 max-w-[82vw] h-full bg-surface border-e border-strong p-5 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-line">
+          <span class="font-bold text-sm text-ink" data-i18n="brand.name">عباس بیک مداح</span>
+          <button type="button" id="mobile-close"
+            class="w-8 h-8 rounded-lg bg-elevated border border-line flex items-center justify-center text-ink"
+            aria-label="Close menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+              stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <nav class="flex flex-col gap-1 mt-4">
+          <a href="#about" class="mob-link px-3 py-2.5 rounded-lg text-sm text-muted hover:text-ink hover:bg-elevated"
+            data-i18n="nav.about">درباره من</a>
+          <a href="#research"
+            class="mob-link px-3 py-2.5 rounded-lg text-sm text-muted hover:text-ink hover:bg-elevated"
+            data-i18n="nav.research">آزمایشگاه پژوهش</a>
+          <a href="#projects"
+            class="mob-link px-3 py-2.5 rounded-lg text-sm text-muted hover:text-ink hover:bg-elevated"
+            data-i18n="nav.projects">پروژه‌ها</a>
+          <a href="#skills" class="mob-link px-3 py-2.5 rounded-lg text-sm text-muted hover:text-ink hover:bg-elevated"
+            data-i18n="nav.skills">مهارت‌ها</a>
+          <a href="#journey" class="mob-link px-3 py-2.5 rounded-lg text-sm text-muted hover:text-ink hover:bg-elevated"
+            data-i18n="nav.journey">مسیر حرفه‌ای</a>
+          <a href="#contact" class="mob-link px-3 py-2.5 rounded-lg text-sm text-muted hover:text-ink hover:bg-elevated"
+            data-i18n="nav.contact">تماس</a>
+        </nav>
+      </div>
+      <button type="button" onclick="window.print()" class="btn-copper w-full h-10 rounded-xl text-xs font-semibold"
+        data-i18n="hero.ctaPrint">چاپ / دانلود رزومه</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       TOAST NOTIFICATION
+       ======================================================================== -->
+  <div id="toast-region" class="fixed bottom-5 start-5 z-50 pointer-events-none" aria-live="polite">
+    <div id="toast-box" class="hidden items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xl"
+      style="background-color: var(--ink); color: var(--bg);">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="20 6 9 17 4 12" />
+      </svg>
+      <span id="toast-text"></span>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION SCRIPT
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. PORTRAIT LOADING, INSTANT PREVIEW & DOWNLOAD-WITH-PHOTO EXPORT
+         ---------------------------------------------------------------------- */
+      var STORAGE_PORTRAIT_KEY = 'abbas_portrait_data';
+      var heroImg = document.getElementById('hero-portrait-img');
+      var navImg = document.getElementById('nav-avatar-img');
+      var navFallback = document.getElementById('nav-avatar-fallback');
+      var heroPlaceholder = document.getElementById('hero-portrait-placeholder');
+      var changePhotoBtn = document.getElementById('change-photo-btn');
+      var downloadBakedBtn = document.getElementById('download-baked-btn');
+      var photoInput = document.getElementById('portrait-file-input');
+      var currentPortraitDataUrl = null;
+
+      function showPortraitLoaded(src, isLocalUpload) {
+        heroImg.src = src;
+        navImg.src = src;
+        heroImg.classList.remove('hidden');
+        navImg.classList.remove('hidden');
+        navFallback.classList.add('hidden');
+        heroPlaceholder.classList.add('hidden');
+        heroPlaceholder.classList.remove('flex');
+        changePhotoBtn.classList.remove('hidden');
+        changePhotoBtn.classList.add('inline-flex');
+        if (isLocalUpload) {
+          currentPortraitDataUrl = src;
+          downloadBakedBtn.classList.remove('hidden');
+        }
+      }
+
+      function showPortraitPlaceholder() {
+        heroImg.classList.add('hidden');
+        navImg.classList.add('hidden');
+        navFallback.classList.remove('hidden');
+        heroPlaceholder.classList.remove('hidden');
+        heroPlaceholder.classList.add('flex');
+        changePhotoBtn.classList.add('hidden');
+        changePhotoBtn.classList.remove('inline-flex');
+      }
+
+      heroImg.addEventListener('load', function () {
+        if (heroImg.naturalWidth > 0) {
+          heroImg.classList.remove('hidden');
+          heroPlaceholder.classList.add('hidden');
+          heroPlaceholder.classList.remove('flex');
+          changePhotoBtn.classList.remove('hidden');
+          changePhotoBtn.classList.add('inline-flex');
+        }
+      });
+
+      heroImg.addEventListener('error', showPortraitPlaceholder);
+
+      navImg.addEventListener('error', function () {
+        navImg.classList.add('hidden');
+        navFallback.classList.remove('hidden');
+      });
+
+      try {
+        var savedPortrait = localStorage.getItem(STORAGE_PORTRAIT_KEY);
+        if (savedPortrait) {
+          showPortraitLoaded(savedPortrait, true);
+        }
+      } catch (e) { }
+
+      function triggerPhotoUpload() { photoInput.click(); }
+      document.getElementById('placeholder-upload-btn').addEventListener('click', triggerPhotoUpload);
+      changePhotoBtn.addEventListener('click', triggerPhotoUpload);
+
+      photoInput.addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var dataUrl = ev.target.result;
+          showPortraitLoaded(dataUrl, true);
+          try { localStorage.setItem(STORAGE_PORTRAIT_KEY, dataUrl); } catch (err) { }
+          showToast(currentLang === 'fa' ? 'عکس پرتره با موفقیت بارگذاری شد' : 'Portrait photo loaded');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      downloadBakedBtn.addEventListener('click', function () {
+        if (!currentPortraitDataUrl) return;
+        var clone = document.documentElement.cloneNode(true);
+        var cHero = clone.querySelector('#hero-portrait-img');
+        var cNav = clone.querySelector('#nav-avatar-img');
+        var cPh = clone.querySelector('#hero-portrait-placeholder');
+        var cNavFb = clone.querySelector('#nav-avatar-fallback');
+        var cDl = clone.querySelector('#download-baked-btn');
+
+        if (cHero) { cHero.setAttribute('src', currentPortraitDataUrl); cHero.classList.remove('hidden'); }
+        if (cNav) { cNav.setAttribute('src', currentPortraitDataUrl); cNav.classList.remove('hidden'); }
+        if (cPh) { cPh.classList.add('hidden'); cPh.classList.remove('flex'); }
+        if (cNavFb) { cNavFb.classList.add('hidden'); }
+        if (cDl) { cDl.classList.add('hidden'); }
+
+        var htmlStr = '<!DOCTYPE html>\n' + clone.outerHTML;
+        var blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(currentLang === 'fa' ? 'فایل index.html با عکس شما دانلود شد' : 'index.html downloaded with photo embedded');
+      });
+
+      /* ----------------------------------------------------------------------
+         2. BILINGUAL DICTIONARY (FA & EN)
+         ---------------------------------------------------------------------- */
+      var dict = {
+        fa: {
+          skip: 'پرش به محتوای اصلی',
+          'brand.name': 'عباس بیک مداح',
+          'nav.about': 'درباره من',
+          'nav.research': 'آزمایشگاه پژوهش',
+          'nav.projects': 'پروژه‌ها',
+          'nav.skills': 'مهارت‌ها',
+          'nav.journey': 'مسیر حرفه‌ای',
+          'nav.contact': 'تماس',
+          'cmd.trigger': 'جستجو',
+          'cmd.placeholder': 'جستجوی بخش‌ها، پروژه‌ها یا دستورات...',
+          'hero.badge': 'مهندس نرم‌افزار، فرانت‌اند و هوش مصنوعی',
+          'hero.h1': 'عباس بیک مداح',
+          'hero.role': 'توسعه‌دهنده فرانت‌اند (Vue.js)، متخصص Oracle APEX و پژوهشگر هوش مصنوعی',
+          'hero.bio': 'برنامه‌نویس وب و سامانه‌های داده‌محور با تمرکز بر طراحی رابط‌های کاربری سریع و تمیز با Vue.js، توسعه سامانه‌های سازمانی در Oracle APEX، پیاده‌سازی اتوماسیون‌های هوشمند با n8n و مدل‌سازی یادگیری ماشین با Python.',
+          'hero.ctaProjects': 'مشاهده پروژه‌ها',
+          'hero.ctaPrint': 'چاپ / دانلود رزومه',
+          'hero.ctaContact': 'ارتباط با من',
+          'hero.stat1Lbl': 'پروژه‌های وب و سازمانی',
+          'hero.stat2Lbl': 'سال تجربه برنامه‌نویسی',
+          'hero.stat3Lbl': 'فناوری و ابزار تخصصی',
+          'photo.select': 'انتخاب عکس پرتره',
+          'photo.helper': 'برای نمایش فوری عکس یا قرار دادن کنار index.html',
+          'photo.change': 'تغییر عکس',
+          'photo.downloadBaked': 'دانلود HTML با عکس',
+          'lab.title': 'آزمایشگاه پژوهش هوش مصنوعی (پایان‌نامه ارشد)',
+          'lab.subtitle': 'کارشناسی ارشد مهندسی کامپیوتر (هوش مصنوعی و رباتیک) — دانشگاه آزاد اسلامی واحد رفسنجان.',
+          'lab.thesisTitle': 'پیش‌بینی عیار کنسانتره مس با الگوریتم‌های تقویتی گرادیانی و بهینه‌سازی ابرپارامترها',
+          'lab.thesisDesc': 'مدل‌سازی سنسور نرم (Soft Sensor) روی ۲۵۹٬۲۰۰ رکورد دقیقه‌ای (۱۸۰ روز، ۲۲ متغیر) با مقایسه الگوریتم‌های XGBoost، LightGBM و CatBoost پیش و پس از بهینه‌سازی با Optuna (TPE).',
+          'lab.algoLabel': 'انتخاب الگوریتم',
+          'lab.optLabel': 'حالت بهینه‌سازی',
+          'lab.optBase': 'مدل پایه (Baseline)',
+          'lab.optTuned': 'بهینه‌شده با Optuna TPE',
+          'lab.dRows': 'رکورد',
+          'lab.dVars': 'متغیر',
+          'lab.dDays': 'روز',
+          'lab.legendActual': 'مقدار واقعی',
+          'lab.legendPred': 'پیش‌بینی مدل',
+          'projects.title': 'پروژه‌های منتخب',
+          'projects.fAll': 'همه',
+          'projects.fWeb': 'وب و فرانت‌اند',
+          'projects.fApex': 'سازمانی و APEX',
+          'projects.fAi': 'اتوماسیون و هوش مصنوعی',
+          'projects.details': 'مطالعه موردی',
+          'case.problem': 'مسئله و هدف',
+          'case.solution': 'معماری و نکات فنی',
+          'case.stack': 'فناوری‌ها',
+          'skills.title': 'مهارت‌ها و فناوری‌های تخصصی',
+          'skills.subtitle': 'انتخاب ابزار دقیق برای هر لایه از نرم‌افزار؛ تمرکز بر کارایی، خوانایی کد و نگهداری بلندمدت.',
+          'skills.c1Title': 'فرانت‌اند و مهندسی وب',
+          'skills.c1Desc': 'طراحی و پیاده‌سازی رابط‌های مدرن، واکنش‌گرا و استاندارد با پشتیبانی دقیق از RTL و LTR.',
+          'skills.c2Title': 'Oracle APEX و داده‌های سازمانی',
+          'skills.c2Desc': 'طراحی فرم‌ها، گزارش‌های عملیاتی، Interactive Grid و مدل‌سازی پایگاه‌داده در مقیاس سازمانی.',
+          'skills.c3Title': 'هوش مصنوعی، اتوماسیون و زیرساخت',
+          'skills.c3Desc': 'پیاده‌سازی مدل‌های یادگیری ماشین، ساخت گردش‌کارهای خودکار و استقرار سرویس‌ها روی سرور لینوکس.',
+          'journey.title': 'مسیر حرفه‌ای و تحصیلی',
+          'journey.j1Tag': 'مهندسی نرم‌افزار سازمانی',
+          'journey.j1Role': 'توسعه‌دهنده سامانه‌های سازمانی و Oracle APEX',
+          'journey.j1Desc': 'طراحی و پیاده‌سازی سامانه‌های داخلی آمار و اطلاعات تولید، فرم‌های ثبت داده، Interactive Gridها، شاخص‌های عملکردی مهندسی (KPI)، اعتبارسنجی تاریخ شمسی و بهینه‌سازی فرآیندهای PL/SQL در Oracle APEX.',
+          'journey.j2Role': 'مهندس فرانت‌اند (Vue.js) و اتوماسیون هوشمند',
+          'journey.j2Desc': 'توسعه وب‌اپلیکیشن‌های تجاری و پورتال‌های تحت وب با Vue.js و Vuetify، ساخت REST APIهای سبک با PHP/MySQL و Baserow، و پیاده‌سازی گردش‌کارهای خودکار با n8n و ربات‌های تلگرام.',
+          'journey.j3Tag': 'تحصیلات تکمیلی',
+          'journey.j3Role': 'کارشناسی ارشد مهندسی کامپیوتر — هوش مصنوعی و رباتیک',
+          'journey.j3Desc': 'دانشگاه آزاد اسلامی واحد رفسنجان؛ دفاع موفق از پایان‌نامه پیش‌بینی عیار کنسانتره مس با الگوریتم‌های Gradient Boosting و Optuna همراه با پذیرش مقاله علمی.',
+          'contact.title': 'ارتباط و شروع همکاری',
+          'contact.subtitle': 'برای همکاری در پروژه‌های Vue.js، توسعه Oracle APEX یا پیاده‌سازی اتوماسیون‌های هوشمند در دسترس هستم.',
+          'contact.emailLbl': 'ایمیل مستقیم',
+          'contact.phoneLbl': 'شماره تماس',
+          'contact.copy': 'کپی',
+          'contact.open': 'مشاهده',
+          'form.name': 'نام و نام خانوادگی',
+          'form.email': 'ایمیل',
+          'form.message': 'متن پیام',
+          'form.submit': 'ارسال و آماده‌سازی پیام',
+          'form.errName': 'لطفاً نام خود را وارد کنید.',
+          'form.errEmail': 'لطفاً یک ایمیل معتبر وارد کنید.',
+          'form.errMsg': 'لطفاً پیام را حداقل در ۱۰ کاراکتر بنویسید.',
+          'form.okTitle': 'پیام شما آماده ارسال است',
+          'form.okBody': 'می‌توانید همین حالا پیام را در برنامه ایمیل خود باز کنید یا پیام جدیدی بنویسید.',
+          'form.openMail': 'باز کردن در ایمیل',
+          'form.newMsg': 'پیام جدید',
+          'footer.copy': '© ۲۰۲۶ عباس بیک مداح · SkyWeb. تمامی حقوق محفوظ است.',
+          'footer.hint': 'منوی سریع:',
+          'footer.top': 'بازگشت به بالا',
+          'toast.copied': 'در کلیپ‌بورد کپی شد'
+        },
+        en: {
+          skip: 'Skip to main content',
+          'brand.name': 'Abbas Beik Maddah',
+          'nav.about': 'About',
+          'nav.research': 'Research Lab',
+          'nav.projects': 'Projects',
+          'nav.skills': 'Skills',
+          'nav.journey': 'Timeline',
+          'nav.contact': 'Contact',
+          'cmd.trigger': 'Search',
+          'cmd.placeholder': 'Search sections, projects, or commands...',
+          'hero.badge': 'Software, Front-End & AI Engineer',
+          'hero.h1': 'Abbas Beik Maddah',
+          'hero.role': 'Front-End Developer (Vue.js), Oracle APEX Specialist & AI Researcher',
+          'hero.bio': 'Web and data-driven software engineer focused on crafting fast, clean Vue.js interfaces, building operational Oracle APEX applications, automating workflows with n8n, and applying machine learning in Python.',
+          'hero.ctaProjects': 'Explore Projects',
+          'hero.ctaPrint': 'Print / Download CV',
+          'hero.ctaContact': 'Get in Touch',
+          'hero.stat1Lbl': 'Web & Enterprise Projects',
+          'hero.stat2Lbl': 'Years of Engineering Experience',
+          'hero.stat3Lbl': 'Core Technologies & Tools',
+          'photo.select': 'Select Portrait Photo',
+          'photo.helper': 'For instant preview or place next to index.html',
+          'photo.change': 'Change',
+          'photo.downloadBaked': 'Download HTML with Photo',
+          'lab.title': 'AI Research Lab (M.Sc. Thesis)',
+          'lab.subtitle': 'M.Sc. in Computer Engineering (AI & Robotics) — Islamic Azad University, Rafsanjan Branch.',
+          'lab.thesisTitle': 'Copper Concentrate Grade Prediction Using Gradient Boosting Algorithms with Hyperparameter Optimization',
+          'lab.thesisDesc': 'Soft-sensor modeling on 259,200 minute-level records (180 days, 22 features) benchmarking XGBoost, LightGBM, and CatBoost before and after Optuna (TPE) hyperparameter optimization.',
+          'lab.algoLabel': 'Select Algorithm',
+          'lab.optLabel': 'Optimization Mode',
+          'lab.optBase': 'Baseline Defaults',
+          'lab.optTuned': 'Optuna TPE Tuned',
+          'lab.dRows': 'Records',
+          'lab.dVars': 'Features',
+          'lab.dDays': 'Days',
+          'lab.legendActual': 'Actual Value',
+          'lab.legendPred': 'Model Prediction',
+          'projects.title': 'Selected Projects',
+          'projects.fAll': 'All',
+          'projects.fWeb': 'Web & Front-End',
+          'projects.fApex': 'Enterprise & APEX',
+          'projects.fAi': 'Automation & AI',
+          'projects.details': 'Case Study',
+          'case.problem': 'Problem & Goal',
+          'case.solution': 'Architecture & Highlights',
+          'case.stack': 'Tech Stack',
+          'skills.title': 'Skills Matrix',
+          'skills.subtitle': 'Selecting the right tool for every layer—prioritizing performance, clarity, and maintainability.',
+          'skills.c1Title': 'Front-End & Web Craft',
+          'skills.c1Desc': 'Building responsive, accessible interfaces with native RTL/LTR architecture and crisp interactions.',
+          'skills.c2Title': 'Oracle APEX & Enterprise Data',
+          'skills.c2Desc': 'Designing operational forms, Interactive Grids, and optimized PL/SQL workflows for enterprise platforms.',
+          'skills.c3Title': 'AI, Automation & DevOps',
+          'skills.c3Desc': 'Developing ML pipelines, automated n8n workflows, and deploying services on Linux VPS.',
+          'journey.title': 'Career & Education Timeline',
+          'journey.j1Tag': 'Enterprise Software',
+          'journey.j1Role': 'Enterprise Systems & Oracle APEX Developer',
+          'journey.j1Desc': 'Developing internal production and KPI platforms, Interactive Grids, Jalali date validation, and optimized PL/SQL workflows in Oracle APEX.',
+          'journey.j2Role': 'Front-End Engineer (Vue.js) & Automation Specialist',
+          'journey.j2Desc': 'Delivering commercial Vue.js & Vuetify web apps, lightweight PHP/MySQL and Baserow REST APIs, and automated n8n + Telegram bot pipelines.',
+          'journey.j3Tag': 'Graduate Degree',
+          'journey.j3Role': 'M.Sc. in Computer Engineering — AI & Robotics',
+          'journey.j3Desc': 'Islamic Azad University, Rafsanjan Branch; defended thesis on gradient boosting soft-sensor modeling with Optuna TPE and accepted conference paper.',
+          'contact.title': 'Contact & Collaboration',
+          'contact.subtitle': 'Available for Vue.js front-end engineering, Oracle APEX development, and n8n automation projects.',
+          'contact.emailLbl': 'Direct Email',
+          'contact.phoneLbl': 'Phone',
+          'contact.copy': 'Copy',
+          'contact.open': 'Open',
+          'form.name': 'Full Name',
+          'form.email': 'Email Address',
+          'form.message': 'Message',
+          'form.submit': 'Prepare & Send Message',
+          'form.errName': 'Please enter your name.',
+          'form.errEmail': 'Please enter a valid email address.',
+          'form.errMsg': 'Please write at least 10 characters.',
+          'form.okTitle': 'Your message is ready',
+          'form.okBody': 'Open your email client below to send immediately, or write a new message.',
+          'form.openMail': 'Open Email Client',
+          'form.newMsg': 'New Message',
+          'footer.copy': '© 2026 Abbas Beik Maddah · SkyWeb. All rights reserved.',
+          'footer.hint': 'Quick Menu:',
+          'footer.top': 'Back to Top',
+          'toast.copied': 'Copied to clipboard'
+        }
+      };
+
+      var currentLang = document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'fa';
+
+      /* ----------------------------------------------------------------------
+         3. 8 REAL PROJECTS WITH CENTERED LTR SVG THUMBNAILS
+         ---------------------------------------------------------------------- */
+      var projects = [
+        {
+          id: 'hrc',
+          cats: ['web', 'apex'],
+          domain: 'WEB PORTAL // VUE.JS & BASEROW',
+          stack: ['Vue.js', 'Vuetify', 'SweetAlert2', 'Baserow API'],
+          link: null,
+          fa: {
+            title: 'پورتال منابع انسانی (HRC Web Portal)',
+            summary: 'پورتال تحت وب با Vue.js و Vuetify شامل ثبت‌نام با کد تأیید ایمیل، آپلود مدارک روی هاست و ثبت خودکار در Baserow.',
+            problem: 'نیاز به یک درگاه متمرکز و سریع برای احراز هویت کاربران با ایمیل و مدیریت ساختاریافته مدارک.',
+            solution: [
+              'پیاده‌سازی رابط کاربری واکنش‌گرا با Vuetify و پیام‌های تعاملی SweetAlert2.',
+              'اتصال مستقیم به REST API جداول Baserow و ارسال کد تأیید ایمیل.',
+              'ذخیره‌سازی فایل‌های آپلودشده روی هاست و ثبت لینک آن‌ها در رکورد کاربر.'
+            ]
+          },
+          en: {
+            title: 'HR Web Portal (HRC)',
+            summary: 'Vue.js + Vuetify web portal with email verification codes, host document uploads, and automated Baserow API storage.',
+            problem: 'Needed a fast, centralized portal for email-verified onboarding and structured document submission.',
+            solution: [
+              'Built responsive RTL forms with Vuetify and SweetAlert2 feedback.',
+              'Integrated Baserow REST API for real-time record persistence.',
+              'Implemented file uploads linking hosted documents directly to user rows.'
+            ]
+          },
+          mockup: '<svg dir="ltr" viewBox="0 0 280 110" width="100%" height="100%" fill="none" aria-hidden="true"><rect x="18" y="14" width="76" height="82" rx="8" stroke="var(--border-strong)" stroke-width="1.4"/><rect x="28" y="26" width="44" height="6" rx="3" fill="var(--accent)"/><rect x="28" y="40" width="54" height="5" rx="2.5" fill="var(--muted)" opacity="0.4"/><rect x="28" y="52" width="46" height="5" rx="2.5" fill="var(--muted)" opacity="0.4"/><rect x="108" y="14" width="154" height="82" rx="8" stroke="var(--border-strong)" stroke-width="1.4"/><rect x="122" y="28" width="126" height="14" rx="4" fill="var(--surface)" stroke="var(--border)"/><rect x="122" y="50" width="126" height="14" rx="4" fill="var(--surface)" stroke="var(--border)"/><rect x="122" y="72" width="56" height="14" rx="4" fill="var(--accent)"/></svg>'
+        },
+        {
+          id: 'hodhod',
+          cats: ['web', 'ai'],
+          domain: 'COMMERCE // VUE + PHP + N8N',
+          stack: ['Vue.js', 'PHP REST API', 'MySQL', 'n8n'],
+          link: { url: 'https://hodhodcandy.ir', fa: 'مشاهده hodhodcandy.ir', en: 'Visit hodhodcandy.ir' },
+          fa: {
+            title: 'پلتفرم اعلام قیمت هدهدکندی و ربات تلگرام',
+            summary: 'وب‌سایت تجاری نمایش لحظه‌ای قیمت‌ها با Vue.js و بک‌اند سبک PHP/MySQL متصل به گردش‌کار n8n و ربات تلگرام.',
+            problem: 'به‌روزرسانی دستی لیست قیمت‌ها زمان‌بر بود و نیاز به همگام‌سازی آنی از طریق تلگرام وجود داشت.',
+            solution: [
+              'طراحی API سبک PHP/MySQL با ساختار تمیز جدول قیمت‌ها.',
+              'اتصال ربات تلگرام و n8n برای ویرایش و استعلام لحظه‌ای قیمت‌ها.',
+              'نمایش سریع و خوانای لیست قیمت در موبایل با Vue.js.'
+            ]
+          },
+          en: {
+            title: 'HodhodCandy Live Pricing & Telegram Bot',
+            summary: 'Commercial Vue.js price platform backed by PHP/MySQL REST API and automated n8n + Telegram bot sync.',
+            problem: 'Manual price list updates were slow and needed instant synchronization via Telegram.',
+            solution: [
+              'Built a lightweight PHP/MySQL REST API with clean price schema.',
+              'Connected n8n workflows and a Telegram bot for real-time updates.',
+              'Delivered a fast, mobile-first Vue.js price ticker.'
+            ]
+          },
+          mockup: '<svg dir="ltr" viewBox="0 0 280 110" width="100%" height="100%" fill="none" aria-hidden="true"><rect x="16" y="18" width="142" height="74" rx="8" stroke="var(--border-strong)" stroke-width="1.4"/><line x1="16" y1="42" x2="158" y2="42" stroke="var(--border)"/><line x1="16" y1="66" x2="158" y2="66" stroke="var(--border)"/><rect x="26" y="27" width="52" height="6" rx="3" fill="var(--ink)" opacity="0.7"/><rect x="110" y="27" width="36" height="6" rx="3" fill="var(--accent)"/><rect x="26" y="51" width="60" height="6" rx="3" fill="var(--ink)" opacity="0.5"/><rect x="110" y="51" width="36" height="6" rx="3" fill="var(--emerald)"/><line x1="166" y1="55" x2="196" y2="55" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="230" cy="55" r="24" stroke="var(--accent)" stroke-width="1.5"/><path d="M220 55L227 62L241 48" stroke="var(--emerald)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        },
+        {
+          id: 'briefing',
+          cats: ['ai'],
+          domain: 'AUTOMATION // N8N + GOOGLE TTS',
+          stack: ['n8n', 'Google TTS', 'Telegram API', 'RSS / AI'],
+          link: null,
+          fa: {
+            title: 'موتور بولتن هوشمند و پادکست صوتی روزانه (n8n)',
+            summary: 'گردش‌کار خودکار n8n برای پایش اخبار مهم فناوری و هوش مصنوعی، تولید صوت فارسی با Google TTS و ارسال زمان‌بندی‌شده در ساعت ۰۷:۰۰.',
+            problem: 'پالایش خبرهای اثرگذار فناوری از میان انبوه خبرها و تبدیل آن‌ها به محتوای صوتی روان برای شروع روز.',
+            solution: [
+              'طراحی پایپ‌لاین زمان‌بندی‌شده در n8n برای جمع‌آوری و فیلتر اخبار مهم فناوری.',
+              'تولید صوت طبیعی فارسی با Google TTS و ارسال خودکار در ساعت ۰۷:۰۰ از طریق تلگرام.'
+            ]
+          },
+          en: {
+            title: 'Automated Daily Briefing & TTS Engine (n8n)',
+            summary: 'Self-hosted n8n workflow curating tech/AI news, synthesizing Persian audio with Google TTS, and delivering 07:00 Telegram briefings.',
+            problem: 'Filtering high-signal tech & AI updates from daily noise and delivering them as listenable morning audio.',
+            solution: [
+              'Architected scheduled n8n workflows to curate high-impact tech/AI news.',
+              'Integrated Google TTS for Persian voice synthesis and automated 07:00 Telegram delivery.'
+            ]
+          },
+          mockup: '<svg dir="ltr" viewBox="0 0 360 120" width="100%" height="100%" fill="none" aria-hidden="true"><rect x="34" y="40" width="76" height="40" rx="8" stroke="var(--border-strong)" stroke-width="1.5" fill="var(--surface)"/><text x="72" y="60" text-anchor="middle" dominant-baseline="central" fill="var(--muted)" font-family="JetBrains Mono" font-size="11" font-weight="600">07:00</text><line x1="110" y1="60" x2="142" y2="60" stroke="var(--accent)" stroke-width="1.5"/><circle cx="126" cy="60" r="2.5" fill="var(--accent)"/><rect x="142" y="40" width="76" height="40" rx="8" stroke="var(--accent)" stroke-width="1.6" fill="var(--accent-soft)"/><text x="180" y="60" text-anchor="middle" dominant-baseline="central" fill="var(--accent)" font-family="JetBrains Mono" font-size="11" font-weight="600">n8n</text><line x1="218" y1="60" x2="250" y2="60" stroke="var(--accent)" stroke-width="1.5"/><circle cx="234" cy="60" r="2.5" fill="var(--accent)"/><rect x="250" y="40" width="76" height="40" rx="8" stroke="var(--emerald)" stroke-width="1.6" fill="var(--emerald-soft)"/><text x="288" y="60" text-anchor="middle" dominant-baseline="central" fill="var(--emerald)" font-family="JetBrains Mono" font-size="11" font-weight="600">TTS</text></svg>'
+        },
+        {
+          id: 'weather',
+          cats: ['web'],
+          domain: 'FRONT-END // VUE + MAPBOX',
+          stack: ['Vue.js', 'OpenWeather API', 'MapBox'],
+          link: { url: 'https://github.com/SkyWeb20', fa: 'مشاهده در گیت‌هاب', en: 'View on GitHub' },
+          fa: {
+            title: 'اطلس هواشناسی جهانی (SkyWeb Weather)',
+            summary: 'اپلیکیشن تک‌صفحه‌ای (SPA) نمایش وضعیت لحظه‌ای و پیش‌بینی ۷ روزه آب‌وهوای شهرهای جهان با نقشه تعاملی MapBox.',
+            problem: 'ارائه داده‌های اقلیمی و پیش‌بینی هفتگی شهرها با رابطی سریع و خوانا.',
+            solution: [
+              'اتصال هم‌زمان به OpenWeather API و MapBox برای جست‌وجوی دقیق شهرها.',
+              'مدیریت تمیز وضعیت‌های بارگذاری و خطای شبکه.'
+            ]
+          },
+          en: {
+            title: 'SkyWeb Weather Atlas',
+            summary: 'Real-time global weather & 7-day forecast SPA powered by Vue.js, OpenWeather API, and MapBox.',
+            problem: 'Delivering live weather telemetry and 7-day forecasts in a fast, clean SPA.',
+            solution: [
+              'Integrated OpenWeather API and MapBox geocoding for instant city lookup.',
+              'Handled async loading and error states cleanly across viewports.'
+            ]
+          },
+          mockup: '<svg dir="ltr" viewBox="0 0 280 110" width="100%" height="100%" fill="none" aria-hidden="true"><circle cx="72" cy="54" r="20" stroke="var(--accent)" stroke-width="1.6"/><line x1="114" y1="70" x2="244" y2="70" stroke="var(--border-strong)"/><polyline points="114,60 146,44 178,52 210,32 244,40" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        },
+        {
+          id: 'apex-kpi',
+          cats: ['apex'],
+          domain: 'ENTERPRISE // ORACLE APEX 23.1',
+          stack: ['Oracle APEX 23.1', 'PL/SQL', 'ORDS', 'Interactive Grid'],
+          link: null,
+          fa: {
+            title: 'سامانه جامع شاخص‌های مهندسی و تولید',
+            summary: 'توسعه فرم‌های عملیاتی، Interactive Gridها، اعتبارسنجی تاریخ شمسی و گزارش‌گیری شاخص‌های عملکردی (KPI) در Oracle APEX.',
+            problem: 'ثبت دقیق داده‌های تولیدی و شاخص‌های مهندسی با کمترین خطای ورودی و گزارش‌گیری سریع.',
+            solution: [
+              'طراحی جداول نرمال‌شده با نام‌گذاری استاندارد و Sequenceهای دقیق.',
+              'پیاده‌سازی Dynamic Actionها، Popup LOV و اعتبارسنجی تاریخ شمسی در PL/SQL.'
+            ]
+          },
+          en: {
+            title: 'Engineering KPI & Production Platform',
+            summary: 'Operational Oracle APEX 23.1 platform featuring Interactive Grids, Jalali date validation, and PL/SQL KPI reporting.',
+            problem: 'Capturing high-integrity production and engineering KPI data with fast operational reporting.',
+            solution: [
+              'Designed normalized Oracle schemas with concise column naming and sequences.',
+              'Implemented Dynamic Actions, Popup LOVs, and PL/SQL Jalali date validations.'
+            ]
+          },
+          mockup: '<svg dir="ltr" viewBox="0 0 280 110" width="100%" height="100%" fill="none" aria-hidden="true"><rect x="24" y="16" width="232" height="78" rx="8" stroke="var(--border-strong)" stroke-width="1.4"/><line x1="24" y1="38" x2="256" y2="38" stroke="var(--border)"/><line x1="100" y1="38" x2="100" y2="94" stroke="var(--border)"/><line x1="180" y1="38" x2="180" y2="94" stroke="var(--border)"/><rect x="36" y="24" width="48" height="6" rx="3" fill="var(--accent)"/><rect x="36" y="50" width="50" height="6" rx="3" fill="var(--muted)" opacity="0.5"/><rect x="114" y="50" width="52" height="6" rx="3" fill="var(--emerald)" opacity="0.8"/><rect x="194" y="50" width="46" height="6" rx="3" fill="var(--muted)" opacity="0.5"/><rect x="36" y="70" width="42" height="6" rx="3" fill="var(--muted)" opacity="0.5"/><rect x="114" y="70" width="44" height="6" rx="3" fill="var(--accent)" opacity="0.8"/></svg>'
+        },
+        {
+          id: 'weight',
+          cats: ['web'],
+          domain: 'DATA VIZ // VUE + CHARTS',
+          stack: ['Vue.js', 'Charts', 'LocalStorage'],
+          link: { url: 'https://skyweb20.github.io/portfolio/', fa: 'مشاهده در پورتفولیو', en: 'Open Portfolio' },
+          fa: {
+            title: 'سیستم کنترلر وزن و پایش سلامت',
+            summary: 'پایش گرافیکی تغییرات وزن با نمودارهای تعاملی و ذخیره‌سازی محلی در مرورگر بدون نیاز به سرور.',
+            problem: 'ثبت روزانه وزن و مشاهده روند تغییرات در یک ابزار سبک و همیشه در دسترس.',
+            solution: [
+              'رسم نمودار روند تغییرات وزن با ذخیره‌سازی پایدار در LocalStorage.',
+              'رابط کاربری ساده و بهینه برای استفاده روزانه در موبایل.'
+            ]
+          },
+          en: {
+            title: 'Weight Tracker & Health Monitor',
+            summary: 'Client-side weight trend visualizer with interactive charts and LocalStorage persistence.',
+            problem: 'Tracking daily weight metrics with zero backend friction.',
+            solution: [
+              'Built reactive trend charts persisted in browser LocalStorage.',
+              'Optimized for quick mobile daily logging.'
+            ]
+          },
+          mockup: '<svg dir="ltr" viewBox="0 0 280 110" width="100%" height="100%" fill="none" aria-hidden="true"><rect x="52" y="64" width="24" height="28" rx="4" fill="var(--accent)" opacity="0.4"/><rect x="92" y="48" width="24" height="44" rx="4" fill="var(--accent)" opacity="0.65"/><rect x="132" y="34" width="24" height="58" rx="4" fill="var(--accent)" opacity="0.85"/><rect x="172" y="24" width="24" height="68" rx="4" fill="var(--accent)"/><rect x="212" y="38" width="24" height="54" rx="4" fill="var(--emerald)" opacity="0.8"/></svg>'
+        },
+        {
+          id: 'quiz-notes',
+          cats: ['web'],
+          domain: 'INTERACTIVE SPA // VUE + AUTH',
+          stack: ['Vue.js', 'Auth', 'Database'],
+          link: { url: 'https://skyweb20.github.io/portfolio/', fa: 'مشاهده در پورتفولیو', en: 'Open Portfolio' },
+          fa: {
+            title: 'سامانه آزمون‌ساز تستی و دفترچه یادداشت ابری',
+            summary: 'اپلیکیشن تک‌صفحه‌ای آزمون چهارگزینه‌ای با محاسبه آنی امتیاز در کنار فضای یادداشت ابری با حساب کاربری مجزا.',
+            problem: 'ساخت ابزارهای تعاملی سبک با احراز هویت امن و تجربه کاربری سریع در موبایل و دسکتاپ.',
+            solution: [
+              'طراحی موتور آزمون ماژولار با نوار پیشرفت و بازخورد فوری.',
+              'پیاده‌سازی احراز هویت و ذخیره‌سازی پایدار یادداشت‌ها در پایگاه داده.'
+            ]
+          },
+          en: {
+            title: 'Quiz Builder & Cloud Notes Suite',
+            summary: 'Interactive multi-choice quiz engine paired with an authenticated cloud notes workspace.',
+            problem: 'Building fast, reusable interactive SPAs with clean state management and user authentication.',
+            solution: [
+              'Engineered a modular quiz flow with live progress and instant scoring.',
+              'Added per-user authentication and persistent database storage for notes.'
+            ]
+          },
+          mockup: '<svg dir="ltr" viewBox="0 0 280 110" width="100%" height="100%" fill="none" aria-hidden="true"><rect x="40" y="18" width="200" height="74" rx="8" stroke="var(--border-strong)" stroke-width="1.4"/><rect x="58" y="34" width="164" height="8" rx="4" fill="var(--accent-soft)"/><rect x="58" y="34" width="112" height="8" rx="4" fill="var(--accent)"/><circle cx="66" cy="64" r="5" stroke="var(--emerald)" stroke-width="1.6"/><rect x="82" y="61" width="96" height="6" rx="3" fill="var(--muted)" opacity="0.5"/></svg>'
+        },
+        {
+          id: 'soft-sensor',
+          cats: ['ai'],
+          domain: 'AI RESEARCH // PYTHON + OPTUNA',
+          stack: ['Python', 'XGBoost', 'LightGBM', 'CatBoost', 'Optuna TPE'],
+          link: null,
+          fa: {
+            title: 'مدل Soft Sensor پیش‌بینی عیار مس',
+            summary: 'پژوهش کارشناسی ارشد برای پیش‌بینی عیار کنسانتره مس روی ۲۵۹٬۲۰۰ رکورد با الگوریتم‌های Gradient Boosting و بهینه‌سازی Optuna.',
+            problem: 'تخمین دقیق و لحظه‌ای عیار کنسانتره در شرایط نویزی فرآیند فلوتاسیون با داده‌های سنسوری.',
+            solution: [
+              'ارزیابی و مقایسه XGBoost، LightGBM و CatBoost روی ۲۲ متغیر فرآیندی.',
+              'کاهش چشمگیر خطای RMSE با بهینه‌سازی ابرپارامترها از طریق Optuna TPE.'
+            ]
+          },
+          en: {
+            title: 'Copper Grade Soft-Sensor ML Model',
+            summary: 'M.Sc. thesis soft-sensor predicting copper concentrate grade across 259,200 records using Gradient Boosting & Optuna TPE.',
+            problem: 'Accurate real-time concentrate grade estimation under noisy flotation sensor conditions.',
+            solution: [
+              'Benchmarked XGBoost, LightGBM, and CatBoost across 22 process variables.',
+              'Significantly reduced RMSE via Optuna TPE hyperparameter optimization.'
+            ]
+          },
+          mockup: '<svg dir="ltr" viewBox="0 0 300 110" width="100%" height="100%" fill="none" aria-hidden="true"><rect x="20" y="16" width="260" height="78" rx="8" stroke="var(--border-strong)" stroke-width="1.4"/><polyline points="36,74 72,62 108,66 144,44 180,48 216,32 260,36" stroke="var(--muted)" stroke-width="1.5" opacity="0.55" stroke-linecap="round"/><polyline points="36,72 72,60 108,63 144,42 180,46 216,31 260,35" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><rect x="176" y="64" width="90" height="20" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/><text x="221" y="74" text-anchor="middle" dominant-baseline="central" fill="var(--accent)" font-family="JetBrains Mono" font-size="9" font-weight="600">OPTUNA TPE</text></svg>'
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         4. INTERACTIVE CODE WORKBENCH (EVERY LINE < 46 CHARS, ZERO SCROLLBAR)
+         ---------------------------------------------------------------------- */
+      var ideTab = 'vue';
+      var ideState = { mode: 'craft', shift: 'A', trials: 100 };
+
+      var ideSnippets = {
+        vue: function () {
+          return (
+            '<span class="tok-kw">&lt;script setup&gt;</span>\n' +
+            '<span class="tok-kw">import</span> { ref } <span class="tok-kw">from</span> <span class="tok-str">\'vue\'</span>\n\n' +
+            '<span class="tok-kw">const</span> dev = ref(<span class="tok-str">\'Abbas Beik Maddah\'</span>)\n' +
+            '<span class="tok-kw">const</span> ui = ref(<span class="tok-str">\'' + ideState.mode + '\'</span>)\n' +
+            '<span class="tok-kw">const</span> stack = [<span class="tok-str">\'Vue 3\'</span>, <span class="tok-str">\'APEX\'</span>, <span class="tok-str">\'AI\'</span>]\n' +
+            '<span class="tok-kw">&lt;/script&gt;</span>'
+          );
+        },
+        sql: function () {
+          return (
+            '<span class="tok-com">-- Oracle APEX 23.1 · Production KPI</span>\n' +
+            '<span class="tok-kw">SELECT</span> kpi_code, target, actual,\n' +
+            '       <span class="tok-fn">ROUND</span>(actual/target*<span class="tok-num">100</span>, <span class="tok-num">1</span>) <span class="tok-kw">AS</span> pct\n' +
+            '<span class="tok-kw">FROM</span>   tbl_eng_kpi\n' +
+            '<span class="tok-kw">WHERE</span>  shift_id = <span class="tok-str">\'' + ideState.shift + '\'</span>;'
+          );
+        },
+        py: function () {
+          return (
+            '<span class="tok-com"># M.Sc. Thesis · Soft Sensor (TPE)</span>\n' +
+            '<span class="tok-kw">import</span> optuna, lightgbm <span class="tok-kw">as</span> lgb\n\n' +
+            'study = optuna.<span class="tok-fn">create_study</span>(\n' +
+            '  direction=<span class="tok-str">\'minimize\'</span>\n' +
+            ')\n' +
+            'study.<span class="tok-fn">optimize</span>(obj, n_trials=<span class="tok-num">' + ideState.trials + '</span>)'
+          );
+        }
+      };
+
+      function renderIDE() {
+        document.getElementById('ide-code').innerHTML = ideSnippets[ideTab]();
+        var st = document.getElementById('ide-status');
+        var act = document.getElementById('ide-action');
+        if (ideTab === 'vue') {
+          st.innerHTML = '<span style="color:var(--emerald);">●</span> Vue Ref: ' + ideState.mode;
+          act.textContent = currentLang === 'fa' ? 'تغییر Ref' : 'Mutate Ref';
+        } else if (ideTab === 'sql') {
+          st.innerHTML = '<span style="color:var(--accent);">●</span> Shift ' + ideState.shift + ' KPI: ' + (ideState.shift === 'A' ? '98.4%' : '96.8%');
+          act.textContent = currentLang === 'fa' ? 'اجرای کوئری' : 'Run Query';
+        } else {
+          st.innerHTML = '<span style="color:var(--emerald);">●</span> Trials: ' + ideState.trials + ' · R² 0.968';
+          act.textContent = currentLang === 'fa' ? 'تست Optuna' : 'Run TPE';
+        }
+      }
+
+      document.querySelectorAll('.ide-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          ideTab = tab.getAttribute('data-ide');
+          document.querySelectorAll('.ide-tab').forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', String(on));
+            t.classList.toggle('is-active', on);
+          });
+          renderIDE();
+        });
+      });
+
+      document.getElementById('ide-action').addEventListener('click', function () {
+        if (ideTab === 'vue') ideState.mode = ideState.mode === 'craft' ? 'compact' : 'craft';
+        else if (ideTab === 'sql') ideState.shift = ideState.shift === 'A' ? 'B' : 'A';
+        else ideState.trials = ideState.trials >= 250 ? 50 : ideState.trials + 50;
+        renderIDE();
+      });
+
+      /* ----------------------------------------------------------------------
+         5. INTERACTIVE AI RESEARCH LAB
+         ---------------------------------------------------------------------- */
+      var labAlgo = 'xgb';
+      var labOpt = 'optuna';
+      var actualSeries = [23.1, 23.6, 24.4, 24.1, 25.3, 26.0, 25.6, 24.8, 24.2, 24.9, 25.8, 26.5, 26.1, 25.2, 24.7, 25.4];
+      var labModels = {
+        xgb: {
+          baseline: { r2: '0.918', rmse: '0.486', mae: '0.382', imp: '0.0%', offset: [0.5, -0.4, 0.6, -0.5, 0.4, -0.6, 0.5, -0.4, 0.6, -0.3, 0.5, -0.5, 0.4, -0.5, 0.4, -0.3] },
+          optuna: { r2: '0.964', rmse: '0.312', mae: '0.241', imp: '+35.8%', offset: [0.15, -0.1, 0.18, -0.12, 0.1, -0.15, 0.12, -0.08, 0.14, -0.1, 0.12, -0.14, 0.1, -0.12, 0.08, -0.1] }
+        },
+        lgbm: {
+          baseline: { r2: '0.912', rmse: '0.504', mae: '0.398', imp: '0.0%', offset: [-0.5, 0.5, -0.4, 0.6, -0.5, 0.4, -0.6, 0.5, -0.4, 0.5, -0.5, 0.6, -0.4, 0.5, -0.5, 0.4] },
+          optuna: { r2: '0.968', rmse: '0.294', mae: '0.228', imp: '+41.7%', offset: [-0.1, 0.12, -0.08, 0.14, -0.1, 0.09, -0.12, 0.1, -0.09, 0.11, -0.1, 0.13, -0.08, 0.1, -0.09, 0.08] }
+        },
+        cat: {
+          baseline: { r2: '0.924', rmse: '0.462', mae: '0.361', imp: '0.0%', offset: [0.4, 0.3, -0.5, -0.4, 0.5, 0.4, -0.4, -0.5, 0.4, 0.3, -0.4, -0.5, 0.4, 0.3, -0.4, -0.3] },
+          optuna: { r2: '0.971', rmse: '0.278', mae: '0.214', imp: '+39.8%', offset: [0.08, 0.09, -0.1, -0.08, 0.1, 0.08, -0.09, -0.1, 0.08, 0.07, -0.08, -0.1, 0.09, 0.07, -0.08, -0.07] }
+        }
+      };
+
+      var currentPred = [];
+      function valToY(v) { return 195 - ((v - 21) / 7) * 170; }
+      function buildPath(arr) {
+        return arr.map(function (v, i) {
+          var x = (i / (arr.length - 1)) * 580 + 10;
+          return (i === 0 ? 'M ' : 'L ') + x.toFixed(1) + ' ' + valToY(v).toFixed(1);
+        }).join(' ');
+      }
+
+      function syncLabButtons() {
+        document.querySelectorAll('.algo-btn').forEach(function (b) {
+          var on = b.getAttribute('data-algo') === labAlgo;
+          b.style.backgroundColor = on ? 'var(--accent)' : 'var(--surface-elevated)';
+          b.style.borderColor = on ? 'var(--accent)' : 'var(--border)';
+          b.style.color = on ? '#FFFFFF' : 'var(--muted)';
+        });
+        document.querySelectorAll('.opt-btn').forEach(function (b) {
+          var on = b.getAttribute('data-opt') === labOpt;
+          b.style.backgroundColor = on ? 'var(--accent)' : 'var(--surface-elevated)';
+          b.style.borderColor = on ? 'var(--accent)' : 'var(--border)';
+          b.style.color = on ? '#FFFFFF' : 'var(--muted)';
+        });
+      }
+
+      function renderLab() {
+        syncLabButtons();
+        var cfg = labModels[labAlgo][labOpt];
+        currentPred = actualSeries.map(function (v, i) { return +(v + cfg.offset[i]).toFixed(2); });
+        document.getElementById('path-actual').setAttribute('d', buildPath(actualSeries));
+        document.getElementById('path-pred').setAttribute('d', buildPath(currentPred));
+        document.getElementById('lab-r2').textContent = cfg.r2;
+        document.getElementById('lab-rmse').textContent = cfg.rmse;
+        document.getElementById('lab-mae').textContent = cfg.mae;
+        document.getElementById('lab-imp').textContent = cfg.imp;
+      }
+
+      document.querySelectorAll('.algo-btn').forEach(function (b) {
+        b.addEventListener('click', function () { labAlgo = b.getAttribute('data-algo'); renderLab(); });
+      });
+      document.querySelectorAll('.opt-btn').forEach(function (b) {
+        b.addEventListener('click', function () { labOpt = b.getAttribute('data-opt'); renderLab(); });
+      });
+
+      var chartStage = document.getElementById('chart-stage');
+      var crosshair = document.getElementById('chart-crosshair');
+      var dotActual = document.getElementById('dot-actual');
+      var dotPred = document.getElementById('dot-pred');
+      var chartTooltip = document.getElementById('chart-tooltip');
+
+      function scrubChart(clientX) {
+        var r = chartStage.getBoundingClientRect();
+        var ratio = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
+        var idx = Math.round(ratio * (actualSeries.length - 1));
+        var x = (idx / (actualSeries.length - 1)) * 580 + 10;
+        var a = actualSeries[idx];
+        var p = currentPred[idx];
+        crosshair.setAttribute('x1', x); crosshair.setAttribute('x2', x); crosshair.setAttribute('opacity', '0.8');
+        dotActual.setAttribute('cx', x); dotActual.setAttribute('cy', valToY(a)); dotActual.setAttribute('opacity', '1');
+        dotPred.setAttribute('cx', x); dotPred.setAttribute('cy', valToY(p)); dotPred.setAttribute('opacity', '1');
+        chartTooltip.innerHTML = '<span>t: 14:' + String(idx * 5).padStart(2, '0') + '</span><span class="text-muted">Actual: ' + a.toFixed(1) + '%</span><span class="text-accent">Pred: ' + p.toFixed(1) + '%</span>';
+      }
+
+      chartStage.addEventListener('mousemove', function (e) { scrubChart(e.clientX); });
+      chartStage.addEventListener('touchmove', function (e) { if (e.touches[0]) scrubChart(e.touches[0].clientX); }, { passive: true });
+      chartStage.addEventListener('mouseleave', function () {
+        crosshair.setAttribute('opacity', '0'); dotActual.setAttribute('opacity', '0'); dotPred.setAttribute('opacity', '0');
+      });
+
+      renderLab();
+
+      /* ----------------------------------------------------------------------
+         6. PROJECTS RENDERER & CASE STUDY MODAL
+         ---------------------------------------------------------------------- */
+      var activeFilter = 'all';
+      var projectsGrid = document.getElementById('projects-grid');
+
+      function syncFilterButtons() {
+        document.querySelectorAll('.filter-btn').forEach(function (b) {
+          var on = b.getAttribute('data-filter') === activeFilter;
+          b.style.backgroundColor = on ? 'var(--accent)' : 'var(--surface)';
+          b.style.borderColor = on ? 'var(--accent)' : 'var(--border)';
+          b.style.color = on ? '#FFFFFF' : 'var(--muted)';
+        });
+      }
+
+      function renderProjects() {
+        syncFilterButtons();
+        var list = projects.filter(function (p) {
+          return activeFilter === 'all' || p.cats.indexOf(activeFilter) !== -1;
+        });
+
+        projectsGrid.innerHTML = list.map(function (p) {
+          var loc = p[currentLang];
+          var tags = p.stack.map(function (t) {
+            return '<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-elevated border border-line text-ink">' + t + '</span>';
+          }).join('');
+
+          return (
+            '<article class="arch-card rounded-2xl p-5 flex flex-col justify-between gap-4 cursor-pointer hover:-translate-y-0.5" data-case="' + p.id + '" tabindex="0">' +
+            '<div class="flex flex-col gap-3">' +
+            '<div class="w-full h-36 rounded-xl bg-elevated border border-line flex items-center justify-center p-3">' + p.mockup + '</div>' +
+            '<span class="font-mono text-[11px] text-muted" dir="ltr">' + p.domain + '</span>' +
+            '<h3 class="text-base sm:text-lg font-bold text-ink">' + loc.title + '</h3>' +
+            '<p class="text-xs sm:text-sm text-muted">' + loc.summary + '</p>' +
+            '</div>' +
+            '<div class="pt-3.5 border-t border-line flex items-center justify-between gap-3 flex-wrap">' +
+            '<div class="flex flex-wrap gap-1.5" dir="ltr">' + tags + '</div>' +
+            '<span class="no-print inline-flex items-center gap-1 text-xs font-semibold text-accent">' +
+            '<span>' + dict[currentLang]['projects.details'] + '</span>' +
+            '<svg class="icon-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>' +
+            '</span>' +
+            '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        projectsGrid.querySelectorAll('[data-case]').forEach(function (card) {
+          card.addEventListener('click', function () { openCaseModal(card.getAttribute('data-case')); });
+          card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCaseModal(card.getAttribute('data-case')); }
+          });
+        });
+      }
+
+      document.querySelectorAll('.filter-btn').forEach(function (b) {
+        b.addEventListener('click', function () { activeFilter = b.getAttribute('data-filter'); renderProjects(); });
+      });
+
+      var caseModal = document.getElementById('case-modal');
+      function openCaseModal(id) {
+        var p = projects.find(function (x) { return x.id === id; });
+        if (!p) return;
+        var loc = p[currentLang];
+        document.getElementById('case-domain').textContent = p.domain;
+        document.getElementById('case-title').textContent = loc.title;
+        document.getElementById('case-mockup').innerHTML = p.mockup;
+        document.getElementById('case-problem').textContent = loc.problem;
+        document.getElementById('case-solution').innerHTML = loc.solution.map(function (s) { return '<li>' + s + '</li>'; }).join('');
+        document.getElementById('case-stack').innerHTML = p.stack.map(function (t) {
+          return '<span class="font-mono text-xs px-2.5 py-1 rounded-md bg-elevated border border-line text-ink">' + t + '</span>';
+        }).join('');
+        var linkWrap = document.getElementById('case-link-wrap');
+        if (p.link) {
+          linkWrap.classList.remove('hidden');
+          linkWrap.innerHTML = '<a href="' + p.link.url + '" target="_blank" rel="noopener noreferrer" class="btn-copper inline-flex items-center h-9 px-4 rounded-lg text-xs font-semibold">' + p.link[currentLang] + '</a>';
+        } else {
+          linkWrap.classList.add('hidden');
+          linkWrap.innerHTML = '';
+        }
+        caseModal.classList.remove('overlay-hidden'); caseModal.classList.add('overlay-open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeCaseModal() {
+        caseModal.classList.add('overlay-hidden'); caseModal.classList.remove('overlay-open');
+        document.body.style.overflow = '';
+      }
+      document.getElementById('case-close').addEventListener('click', closeCaseModal);
+      caseModal.addEventListener('click', function (e) { if (e.target === caseModal) closeCaseModal(); });
+
+      /* ----------------------------------------------------------------------
+         7. COMMAND PALETTE (Ctrl+K / ⌘K)
+         ---------------------------------------------------------------------- */
+      var cmdModal = document.getElementById('cmd-modal');
+      var cmdInput = document.getElementById('cmd-input');
+      var cmdList = document.getElementById('cmd-list');
+      var cmdIdx = 0;
+      var cmdFiltered = [];
+
+      function getCommands() {
+        var fa = currentLang === 'fa';
+        var base = [
+          { label: fa ? 'رفتن به درباره من' : 'Go to About', tag: 'NAV', run: function () { location.hash = '#about'; } },
+          { label: fa ? 'رفتن به آزمایشگاه پژوهش' : 'Go to Research Lab', tag: 'NAV', run: function () { location.hash = '#research'; } },
+          { label: fa ? 'رفتن به پروژه‌ها' : 'Go to Projects', tag: 'NAV', run: function () { location.hash = '#projects'; } },
+          { label: fa ? 'رفتن به مهارت‌ها' : 'Go to Skills Matrix', tag: 'NAV', run: function () { location.hash = '#skills'; } },
+          { label: fa ? 'رفتن به مسیر حرفه‌ای' : 'Go to Timeline', tag: 'NAV', run: function () { location.hash = '#journey'; } },
+          { label: fa ? 'رفتن به تماس' : 'Go to Contact', tag: 'NAV', run: function () { location.hash = '#contact'; } },
+          { label: fa ? 'تغییر زبان به انگلیسی (EN)' : 'Switch Language to Persian (FA)', tag: 'LANG', run: function () { setLanguage(fa ? 'en' : 'fa'); } },
+          { label: fa ? 'تغییر تم روشن / تیره' : 'Toggle Dark / Light Theme', tag: 'THEME', run: toggleTheme },
+          { label: fa ? 'انتخاب عکس پرتره' : 'Select Portrait Photo', tag: 'PHOTO', run: triggerPhotoUpload },
+          { label: fa ? 'کپی ایمیل (abbasBeikmaddah@gmail.com)' : 'Copy Email', tag: 'COPY', run: function () { copyText('abbasBeikmaddah@gmail.com'); } },
+          { label: fa ? 'چاپ / دانلود رزومه' : 'Print / Export PDF CV', tag: 'CV', run: function () { window.print(); } }
+        ];
+        projects.forEach(function (p) {
+          base.push({
+            label: (fa ? 'پروژه: ' : 'Project: ') + p[currentLang].title,
+            tag: 'CASE',
+            run: function () { openCaseModal(p.id); }
+          });
+        });
+        return base;
+      }
+
+      function renderCmd(q) {
+        var term = (q || '').trim().toLowerCase();
+        cmdFiltered = getCommands().filter(function (c) {
+          return !term || c.label.toLowerCase().indexOf(term) !== -1 || c.tag.toLowerCase().indexOf(term) !== -1;
+        });
+        cmdIdx = 0;
+        cmdList.innerHTML = cmdFiltered.map(function (c, i) {
+          return '<li><button type="button" class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-start transition-colors ' + (i === 0 ? 'bg-accent-soft text-accent' : 'text-ink hover:bg-elevated') + '" data-ci="' + i + '"><span class="truncate">' + c.label + '</span><kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-elevated border border-line text-muted shrink-0 ms-2" dir="ltr">' + c.tag + '</kbd></button></li>';
+        }).join('');
+        cmdList.querySelectorAll('[data-ci]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var fn = cmdFiltered[Number(b.getAttribute('data-ci'))].run;
+            closeCmd();
+            fn();
+          });
+        });
+      }
+
+      function openCmd() {
+        cmdInput.value = '';
+        cmdInput.placeholder = dict[currentLang]['cmd.placeholder'];
+        renderCmd('');
+        cmdModal.classList.remove('overlay-hidden'); cmdModal.classList.add('overlay-open');
+        document.body.style.overflow = 'hidden';
+        setTimeout(function () { cmdInput.focus(); }, 20);
+      }
+      function closeCmd() {
+        cmdModal.classList.add('overlay-hidden'); cmdModal.classList.remove('overlay-open');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('open-cmd-btn').addEventListener('click', openCmd);
+      cmdModal.addEventListener('click', function (e) { if (e.target === cmdModal) closeCmd(); });
+      cmdInput.addEventListener('input', function () { renderCmd(cmdInput.value); });
+      cmdInput.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') { e.preventDefault(); cmdIdx = (cmdIdx + 1) % Math.max(1, cmdFiltered.length); updateCmdHi(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); cmdIdx = (cmdIdx - 1 + cmdFiltered.length) % Math.max(1, cmdFiltered.length); updateCmdHi(); }
+        else if (e.key === 'Enter' && cmdFiltered[cmdIdx]) { e.preventDefault(); var fn = cmdFiltered[cmdIdx].run; closeCmd(); fn(); }
+      });
+      function updateCmdHi() {
+        cmdList.querySelectorAll('.cmd-item').forEach(function (el, i) {
+          el.className = 'cmd-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-start transition-colors ' + (i === cmdIdx ? 'bg-accent-soft text-accent' : 'text-ink hover:bg-elevated');
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         8. LANGUAGE, THEME, TOAST, COPY, FORM & MOBILE DRAWER
+         ---------------------------------------------------------------------- */
+      function setLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.setAttribute('lang', lang);
+        document.documentElement.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
+        try { localStorage.setItem('skyweb-lang', lang); } catch (e) { }
+
+        var btnFa = document.getElementById('lang-fa');
+        var btnEn = document.getElementById('lang-en');
+        btnFa.style.backgroundColor = lang === 'fa' ? 'var(--accent)' : 'transparent';
+        btnFa.style.color = lang === 'fa' ? '#FFFFFF' : 'var(--muted)';
+        btnFa.setAttribute('aria-pressed', String(lang === 'fa'));
+        btnEn.style.backgroundColor = lang === 'en' ? 'var(--accent)' : 'transparent';
+        btnEn.style.color = lang === 'en' ? '#FFFFFF' : 'var(--muted)';
+        btnEn.setAttribute('aria-pressed', String(lang === 'en'));
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var k = el.getAttribute('data-i18n');
+          if (dict[lang][k]) el.textContent = dict[lang][k];
+        });
+
+        document.title = lang === 'fa'
+          ? 'عباس بیک مداح (SkyWeb) — توسعه‌دهنده فرانت‌اند، متخصص Oracle APEX و پژوهشگر هوش مصنوعی'
+          : 'Abbas Beik Maddah (SkyWeb) — Front-End, Oracle APEX & AI Engineer';
+
+        renderIDE();
+        renderProjects();
+      }
+
+      document.getElementById('lang-fa').addEventListener('click', function () { setLanguage('fa'); });
+      document.getElementById('lang-en').addEventListener('click', function () { setLanguage('en'); });
+
+      function syncThemeIcons() {
+        var dark = document.documentElement.getAttribute('data-theme') !== 'light';
+        document.getElementById('icon-sun').classList.toggle('hidden', !dark);
+        document.getElementById('icon-moon').classList.toggle('hidden', dark);
+      }
+      function toggleTheme() {
+        var dark = document.documentElement.getAttribute('data-theme') !== 'light';
+        var next = dark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('skyweb-theme', next); } catch (e) { }
+        syncThemeIcons();
+      }
+      document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+      syncThemeIcons();
+
+      var toastBox = document.getElementById('toast-box');
+      var toastText = document.getElementById('toast-text');
+      var toastTimer = null;
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toastBox.classList.remove('hidden'); toastBox.classList.add('inline-flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastBox.classList.add('hidden'); toastBox.classList.remove('inline-flex'); }, 2200);
+      }
+
+      function copyText(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showToast(dict[currentLang]['toast.copied']); } catch (e) { }
+        document.body.removeChild(ta);
+      }
+      document.querySelectorAll('.copy-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () { copyText(btn.getAttribute('data-copy')); });
+      });
+
+      // Mobile Drawer
+      var mobDrawer = document.getElementById('mobile-drawer');
+      function openMob() { mobDrawer.classList.remove('overlay-hidden'); mobDrawer.classList.add('overlay-open'); document.body.style.overflow = 'hidden'; }
+      function closeMob() { mobDrawer.classList.add('overlay-hidden'); mobDrawer.classList.remove('overlay-open'); document.body.style.overflow = ''; }
+      document.getElementById('mobile-menu-btn').addEventListener('click', openMob);
+      document.getElementById('mobile-close').addEventListener('click', closeMob);
+      mobDrawer.addEventListener('click', function (e) { if (e.target === mobDrawer) closeMob(); });
+      document.querySelectorAll('.mob-link').forEach(function (l) { l.addEventListener('click', closeMob); });
+
+      // Global Keyboard Shortcuts
+      document.addEventListener('keydown', function (e) {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (cmdModal.classList.contains('overlay-open')) closeCmd(); else openCmd();
+        } else if (e.key === 'Escape') {
+          closeCmd(); closeCaseModal(); closeMob();
+        }
+      });
+
+      // Accessible Contact Form
+      var form = document.getElementById('contact-form');
+      var formSuccess = document.getElementById('form-success');
+      function showErr(input, errId, msg) {
+        var el = document.getElementById(errId);
+        if (msg) {
+          input.setAttribute('aria-invalid', 'true');
+          el.textContent = msg; el.classList.remove('hidden');
+        } else {
+          input.removeAttribute('aria-invalid');
+          el.textContent = ''; el.classList.add('hidden');
+        }
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var nEl = document.getElementById('f-name');
+        var eEl = document.getElementById('f-email');
+        var mEl = document.getElementById('f-msg');
+        var ok = true;
+        if (nEl.value.trim().length < 2) { showErr(nEl, 'err-name', dict[currentLang]['form.errName']); ok = false; } else showErr(nEl, 'err-name', '');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(eEl.value.trim())) { showErr(eEl, 'err-email', dict[currentLang]['form.errEmail']); ok = false; } else showErr(eEl, 'err-email', '');
+        if (mEl.value.trim().length < 10) { showErr(mEl, 'err-msg', dict[currentLang]['form.errMsg']); ok = false; } else showErr(mEl, 'err-msg', '');
+        if (!ok) return;
+
+        var subj = encodeURIComponent('[SkyWeb] Contact from ' + nEl.value.trim());
+        var body = encodeURIComponent('Name: ' + nEl.value.trim() + '\nEmail: ' + eEl.value.trim() + '\n\n' + mEl.value.trim());
+        document.getElementById('mailto-link').setAttribute('href', 'mailto:abbasBeikmaddah@gmail.com?subject=' + subj + '&body=' + body);
+        form.classList.add('hidden');
+        formSuccess.classList.remove('hidden');
+      });
+
+      document.getElementById('reset-form-btn').addEventListener('click', function () {
+        form.reset();
+        formSuccess.classList.add('hidden');
+        form.classList.remove('hidden');
+      });
+
+      // Initialize
+      setLanguage(currentLang);
+    })();
+  </script>
+</body>
+
+</html>
